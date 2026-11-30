@@ -91,6 +91,7 @@ def run_simulation(node_density=None, epsilon=None, gain=None, seed=DEFAULT_SEED
                   region=sensor["region"]) for name, sensor in SENSORS.items()]
         if set(PROBE_NAMES) != {p.name for p in probes}:
             raise ValueError(f"Expected sensor names {PROBE_NAMES}; got {[p.name for p in probes]}")
+        
         graph = ThermalGraph(nodes)
         graph.build()
         components, labels = connected_components(graph.A, directed=False)
@@ -98,6 +99,7 @@ def run_simulation(node_density=None, epsilon=None, gain=None, seed=DEFAULT_SEED
         graph.degree_matrix()
         graph.laplacian()
         graph.eigensystem()
+        graph.summary()
         graph_seconds = time.perf_counter() - started
         simulation = DepositionSimulation(
             geometry=geometry, node_generator=generator, graph=graph,
