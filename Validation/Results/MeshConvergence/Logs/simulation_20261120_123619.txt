@@ -1,0 +1,53 @@
+Steel material classes are configured in simulation_runner.py
+IMPORTANT: Verify config.MATERIAL is also set to steel.
+
+--- Node density 0.01 nodes/mm³ ---
+Experimental dwell duration: 87.346 s
+Loading STL...
+STL loaded in 0.07 seconds. Success!
+Substrate Nodes : 1966
+Deposition Nodes: 10
+Total Nodes     : 1976
+
+Node Validation
+Substrate Nodes : 1966
+Deposition Nodes: 10
+Total Nodes     : 1976
+
+
+Active Nodes    : 1966
+Inactive Nodes  : 10
+
+Minimum Nodes per Block : 1
+Maximum Nodes per Block : 1966
+Average Nodes per Block : 179.64
+
+Requested Density : 0.010 nodes/mm³
+Average Density   : 0.007 nodes/mm³
+
+Minimum Density : 0.007
+Maximum Density : 0.010
+Average Density : 0.007
+
+------ SURFACE NODE STATISTICS ------
+Total nodes: 1976
+Surface nodes: 0
+Surface fraction : 0.00%
+    top: 0
+ bottom: 0
+   left: 0
+  right: 0
+  front: 0
+   back: 0
+-------------------------------------
+Neighborhood radius = 0.003
+Gaussian sigma = 0.00234113567672125
+
+ Graph assembly time: 0.09 s 
+Adjacency matrix complete.
+
+Degree matrix verification: 
+[0.96764093 0.         0.67640678 0.         0.         0.69583574
+ 1.51048815 0.2776269  0.36736151 1.17487963]
+Computing eigenvectors...
+This could take a while.

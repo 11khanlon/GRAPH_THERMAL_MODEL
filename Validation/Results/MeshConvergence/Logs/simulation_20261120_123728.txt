@@ -1,0 +1,1429 @@
+Steel material classes are configured in simulation_runner.py
+IMPORTANT: Verify config.MATERIAL is also set to steel.
+
+--- Node density 0.01 nodes/mm³ ---
+Experimental dwell duration: 87.346 s
+Loading STL...
+STL loaded in 0.07 seconds. Success!
+Substrate Nodes : 1966
+Deposition Nodes: 10
+Total Nodes     : 1976
+
+Node Validation
+Substrate Nodes : 1966
+Deposition Nodes: 10
+Total Nodes     : 1976
+
+
+Active Nodes    : 1966
+Inactive Nodes  : 10
+
+Minimum Nodes per Block : 1
+Maximum Nodes per Block : 1966
+Average Nodes per Block : 179.64
+
+Requested Density : 0.010 nodes/mm³
+Average Density   : 0.007 nodes/mm³
+
+Minimum Density : 0.007
+Maximum Density : 0.010
+Average Density : 0.007
+
+------ SURFACE NODE STATISTICS ------
+Total nodes: 1976
+Surface nodes: 0
+Surface fraction : 0.00%
+    top: 0
+ bottom: 0
+   left: 0
+  right: 0
+  front: 0
+   back: 0
+-------------------------------------
+Neighborhood radius = 0.003
+Gaussian sigma = 0.00234113567672125
+
+ Graph assembly time: 0.08 s 
+Adjacency matrix complete.
+
+Degree matrix verification: 
+[0.96764093 0.         0.67640678 0.         0.         0.69583574
+ 1.51048815 0.2776269  0.36736151 1.17487963]
+Computing eigenvectors...
+This could take a while.
+
+Check eigensystem assembly time: 
+Eigen solve: 0.78 s
+
+Eigen decomposition complete.
+
+------ ARC SOURCE MATERIAL PROPERTIES ------
+Reference temperature: 25.00 °C
+Thermal conductivity:  52.4336 W/m-K
+Specific heat:         502.53 J/kg-K
+Thermal diffusivity:   1.329175e-05 m²/s
+Effective arc power:   1609.92 W
+initial | TC_0 | T=25.00 ° 
+initial | TC_1 | T=25.00 ° 
+initial | TC_2 | T=25.00 ° 
+initial | TC_3 | T=25.00 ° 
+----------------------------
+Beginning deposition
+
+Simulation start: 2026-11-20 12:37:29
+----------------------------
+
+------ PROCESS DISCRETIZATION ------
+Deposition length : 140.000 mm
+Blocks per layer  : 10
+Block length: 14.000 mm
+Travel speed: 12.700 mm/s
+Time per block: 1.1024 s
+Layer 1
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 1129.00 °C | Node 269 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.03514221 0.0386557  0.01259554]
+Current block heat-source ΔT: min=30.06, max=30.06 °C
+after_heatsource | TC_0 | T=25.00 ° 
+after_heatsource | TC_1 | T=25.00 ° 
+after_heatsource | TC_2 | T=25.00 ° 
+after_heatsource | TC_3 | T=25.00 ° 
+after_conduction | TC_0 | T=25.00 ° 
+after_conduction | TC_1 | T=25.00 ° 
+after_conduction | TC_2 | T=25.00 ° 
+after_conduction | TC_3 | T=25.00 ° 
+after_convection | TC_0 | T=25.00 ° 
+after_convection | TC_1 | T=25.00 ° 
+after_convection | TC_2 | T=25.00 ° 
+after_convection | TC_3 | T=25.00 ° 
+Hottest inactive node: 1967 | T=25.00 °C | Layer=0 | Position=[0.05643538 0.03784366 0.01484735]
+
+--- Block Complete | Block 1, Layer 0 | t=1.102 s ---
+Active: 1967 | Inactive: 9
+Global Tmin/Tmax: 25.00 / 1154.00 °C
+Active Tmax: 1154.00 °C | Substrate Tmax: 1154.00 °C | Deposit Tmax: 55.06 °C
+Current block Tmin/Mean/Tmax: 55.06 / 55.06 / 55.06 °C
+Hottest node: 269 (substrate), layer=-1, T=1154.00 °C
+Inactive Tmax: 25.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 1, layer=0 , time=1.10 s, Tmax=1154.00 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 1097.77 °C | Node 896 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.05184133 0.03894915 0.01204781]
+Current block heat-source ΔT: min=30.06, max=30.06 °C
+after_heatsource | TC_0 | T=25.00 ° 
+after_heatsource | TC_1 | T=25.00 ° 
+after_heatsource | TC_2 | T=25.00 ° 
+after_heatsource | TC_3 | T=25.00 ° 
+after_conduction | TC_0 | T=25.00 ° 
+after_conduction | TC_1 | T=25.00 ° 
+after_conduction | TC_2 | T=25.00 ° 
+after_conduction | TC_3 | T=25.00 ° 
+after_convection | TC_0 | T=25.00 ° 
+after_convection | TC_1 | T=25.00 ° 
+after_convection | TC_2 | T=25.00 ° 
+after_convection | TC_3 | T=25.00 ° 
+Hottest inactive node: 1968 | T=25.00 °C | Layer=0 | Position=[0.07043538 0.03784366 0.01484735]
+
+--- Block Complete | Block 2, Layer 0 | t=2.205 s ---
+Active: 1968 | Inactive: 8
+Global Tmin/Tmax: 25.00 / 1424.89 °C
+Active Tmax: 1424.89 °C | Substrate Tmax: 1424.89 °C | Deposit Tmax: 524.14 °C
+Current block Tmin/Mean/Tmax: 55.06 / 55.06 / 55.06 °C
+Hottest node: 269 (substrate), layer=-1, T=1424.89 °C
+Inactive Tmax: 25.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 2, layer=0 , time=2.20 s, Tmax=1424.89 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 687.24 °C | Node 92 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.06461579 0.0384449  0.01111256]
+Current block heat-source ΔT: min=30.06, max=30.06 °C
+after_heatsource | TC_0 | T=25.00 ° 
+after_heatsource | TC_1 | T=25.00 ° 
+after_heatsource | TC_2 | T=25.00 ° 
+after_heatsource | TC_3 | T=25.00 ° 
+after_conduction | TC_0 | T=25.00 ° 
+after_conduction | TC_1 | T=25.00 ° 
+after_conduction | TC_2 | T=25.00 ° 
+after_conduction | TC_3 | T=25.00 ° 
+after_convection | TC_0 | T=25.00 ° 
+after_convection | TC_1 | T=25.00 ° 
+after_convection | TC_2 | T=25.00 ° 
+after_convection | TC_3 | T=25.00 ° 
+Hottest inactive node: 1969 | T=25.00 °C | Layer=0 | Position=[0.08443538 0.03784366 0.01484735]
+
+--- Block Complete | Block 3, Layer 0 | t=3.307 s ---
+Active: 1969 | Inactive: 7
+Global Tmin/Tmax: 25.00 / 1577.55 °C
+Active Tmax: 1577.55 °C | Substrate Tmax: 1577.55 °C | Deposit Tmax: 724.48 °C
+Current block Tmin/Mean/Tmax: 55.06 / 55.06 / 55.06 °C
+Hottest node: 269 (substrate), layer=-1, T=1577.55 °C
+Inactive Tmax: 25.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 3, layer=0 , time=3.31 s, Tmax=1577.55 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 545.51 °C | Node 1584 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.07398682 0.03676935 0.01173638]
+Current block heat-source ΔT: min=30.06, max=30.06 °C
+after_heatsource | TC_0 | T=25.00 ° 
+after_heatsource | TC_1 | T=25.00 ° 
+after_heatsource | TC_2 | T=25.00 ° 
+after_heatsource | TC_3 | T=25.00 ° 
+after_conduction | TC_0 | T=25.00 ° 
+after_conduction | TC_1 | T=25.00 ° 
+after_conduction | TC_2 | T=25.00 ° 
+after_conduction | TC_3 | T=25.00 ° 
+after_convection | TC_0 | T=25.00 ° 
+after_convection | TC_1 | T=25.00 ° 
+after_convection | TC_2 | T=25.00 ° 
+after_convection | TC_3 | T=25.00 ° 
+Hottest inactive node: 1970 | T=25.00 °C | Layer=0 | Position=[0.09843538 0.03784366 0.01484735]
+
+--- Block Complete | Block 4, Layer 0 | t=4.409 s ---
+Active: 1970 | Inactive: 6
+Global Tmin/Tmax: 25.00 / 1683.79 °C
+Active Tmax: 1683.79 °C | Substrate Tmax: 1683.79 °C | Deposit Tmax: 851.79 °C
+Current block Tmin/Mean/Tmax: 55.06 / 55.06 / 55.06 °C
+Hottest node: 269 (substrate), layer=-1, T=1683.79 °C
+Inactive Tmax: 25.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 4, layer=0 , time=4.41 s, Tmax=1683.79 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 665.97 °C | Node 236 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.08908009 0.03629081 0.01263271]
+Current block heat-source ΔT: min=30.06, max=30.06 °C
+after_heatsource | TC_0 | T=25.00 ° 
+after_heatsource | TC_1 | T=25.00 ° 
+after_heatsource | TC_2 | T=25.00 ° 
+after_heatsource | TC_3 | T=25.00 ° 
+after_conduction | TC_0 | T=25.00 ° 
+after_conduction | TC_1 | T=25.00 ° 
+after_conduction | TC_2 | T=25.00 ° 
+after_conduction | TC_3 | T=25.00 ° 
+after_convection | TC_0 | T=25.00 ° 
+after_convection | TC_1 | T=25.00 ° 
+after_convection | TC_2 | T=25.00 ° 
+after_convection | TC_3 | T=25.00 ° 
+Hottest inactive node: 1971 | T=25.00 °C | Layer=0 | Position=[0.11243538 0.03784366 0.01484735]
+
+--- Block Complete | Block 5, Layer 0 | t=5.512 s ---
+Active: 1971 | Inactive: 5
+Global Tmin/Tmax: 25.00 / 1765.25 °C
+Active Tmax: 1765.25 °C | Substrate Tmax: 1765.25 °C | Deposit Tmax: 945.08 °C
+Current block Tmin/Mean/Tmax: 55.06 / 55.06 / 55.06 °C
+Hottest node: 269 (substrate), layer=-1, T=1765.25 °C
+Inactive Tmax: 25.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 5, layer=0 , time=5.51 s, Tmax=1765.25 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 469.07 °C | Node 1970 [DEPOSITED MATERIAL] | Block 5 | Layer 0 | Position [0.09843538 0.03784366 0.01484735]
+Current block heat-source ΔT: min=30.06, max=30.06 °C
+after_heatsource | TC_0 | T=25.00 ° 
+after_heatsource | TC_1 | T=25.00 ° 
+after_heatsource | TC_2 | T=25.00 ° 
+after_heatsource | TC_3 | T=25.00 ° 
+after_conduction | TC_0 | T=25.00 ° 
+after_conduction | TC_1 | T=25.00 ° 
+after_conduction | TC_2 | T=25.00 ° 
+after_conduction | TC_3 | T=25.00 ° 
+after_convection | TC_0 | T=25.00 ° 
+after_convection | TC_1 | T=25.00 ° 
+after_convection | TC_2 | T=25.00 ° 
+after_convection | TC_3 | T=25.00 ° 
+Hottest inactive node: 1972 | T=25.00 °C | Layer=0 | Position=[0.12643538 0.03784366 0.01484735]
+
+--- Block Complete | Block 6, Layer 0 | t=6.614 s ---
+Active: 1972 | Inactive: 4
+Global Tmin/Tmax: 25.00 / 1831.30 °C
+Active Tmax: 1831.30 °C | Substrate Tmax: 1831.30 °C | Deposit Tmax: 1018.70 °C
+Current block Tmin/Mean/Tmax: 55.06 / 55.06 / 55.06 °C
+Hottest node: 269 (substrate), layer=-1, T=1831.30 °C
+Inactive Tmax: 25.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 6, layer=0 , time=6.61 s, Tmax=1831.30 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 601.53 °C | Node 337 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.1218581  0.03602614 0.01206578]
+Current block heat-source ΔT: min=30.06, max=30.06 °C
+after_heatsource | TC_0 | T=25.00 ° 
+after_heatsource | TC_1 | T=25.00 ° 
+after_heatsource | TC_2 | T=25.00 ° 
+after_heatsource | TC_3 | T=25.00 ° 
+after_conduction | TC_0 | T=25.00 ° 
+after_conduction | TC_1 | T=25.00 ° 
+after_conduction | TC_2 | T=25.00 ° 
+after_conduction | TC_3 | T=25.00 ° 
+after_convection | TC_0 | T=25.00 ° 
+after_convection | TC_1 | T=25.00 ° 
+after_convection | TC_2 | T=25.00 ° 
+after_convection | TC_3 | T=25.00 ° 
+Hottest inactive node: 1973 | T=25.00 °C | Layer=0 | Position=[0.14043538 0.03784366 0.01484735]
+
+--- Block Complete | Block 7, Layer 0 | t=7.717 s ---
+Active: 1973 | Inactive: 3
+Global Tmin/Tmax: 25.00 / 1886.84 °C
+Active Tmax: 1886.84 °C | Substrate Tmax: 1886.84 °C | Deposit Tmax: 1079.49 °C
+Current block Tmin/Mean/Tmax: 55.06 / 55.06 / 55.06 °C
+Hottest node: 269 (substrate), layer=-1, T=1886.84 °C
+Inactive Tmax: 25.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 7, layer=0 , time=7.72 s, Tmax=1886.84 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 469.07 °C | Node 1972 [DEPOSITED MATERIAL] | Block 7 | Layer 0 | Position [0.12643538 0.03784366 0.01484735]
+Current block heat-source ΔT: min=30.06, max=30.06 °C
+after_heatsource | TC_0 | T=25.00 ° 
+after_heatsource | TC_1 | T=25.00 ° 
+after_heatsource | TC_2 | T=25.00 ° 
+after_heatsource | TC_3 | T=25.00 ° 
+after_conduction | TC_0 | T=25.00 ° 
+after_conduction | TC_1 | T=25.00 ° 
+after_conduction | TC_2 | T=25.00 ° 
+after_conduction | TC_3 | T=25.00 ° 
+after_convection | TC_0 | T=25.00 ° 
+after_convection | TC_1 | T=25.00 ° 
+after_convection | TC_2 | T=25.00 ° 
+after_convection | TC_3 | T=25.00 ° 
+Hottest inactive node: 1974 | T=25.00 °C | Layer=0 | Position=[0.15443538 0.03784366 0.01484735]
+
+--- Block Complete | Block 8, Layer 0 | t=8.819 s ---
+Active: 1974 | Inactive: 2
+Global Tmin/Tmax: 25.00 / 1934.76 °C
+Active Tmax: 1934.76 °C | Substrate Tmax: 1934.76 °C | Deposit Tmax: 1131.27 °C
+Current block Tmin/Mean/Tmax: 55.06 / 55.06 / 55.06 °C
+Hottest node: 269 (substrate), layer=-1, T=1934.76 °C
+Inactive Tmax: 25.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 8, layer=0 , time=8.82 s, Tmax=1934.76 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 501.55 °C | Node 1294 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.14485849 0.03532828 0.01237541]
+Current block heat-source ΔT: min=30.06, max=30.06 °C
+after_heatsource | TC_0 | T=25.00 ° 
+after_heatsource | TC_1 | T=25.00 ° 
+after_heatsource | TC_2 | T=25.00 ° 
+after_heatsource | TC_3 | T=25.00 ° 
+after_conduction | TC_0 | T=25.00 ° 
+after_conduction | TC_1 | T=25.00 ° 
+after_conduction | TC_2 | T=25.00 ° 
+after_conduction | TC_3 | T=25.00 ° 
+after_convection | TC_0 | T=25.00 ° 
+after_convection | TC_1 | T=25.00 ° 
+after_convection | TC_2 | T=25.00 ° 
+after_convection | TC_3 | T=25.00 ° 
+Hottest inactive node: 1975 | T=25.00 °C | Layer=0 | Position=[0.16843538 0.03784366 0.01484735]
+
+--- Block Complete | Block 9, Layer 0 | t=9.921 s ---
+Active: 1975 | Inactive: 1
+Global Tmin/Tmax: 25.00 / 1976.89 °C
+Active Tmax: 1976.89 °C | Substrate Tmax: 1976.89 °C | Deposit Tmax: 1176.36 °C
+Current block Tmin/Mean/Tmax: 55.06 / 55.06 / 55.06 °C
+Hottest node: 269 (substrate), layer=-1, T=1976.89 °C
+Inactive Tmax: 25.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 9, layer=0 , time=9.92 s, Tmax=1976.89 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 1016.50 °C | Node 1185 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.16237863 0.03796887 0.0117582 ]
+Current block heat-source ΔT: min=30.06, max=30.06 °C
+after_heatsource | TC_0 | T=25.00 ° 
+after_heatsource | TC_1 | T=25.00 ° 
+after_heatsource | TC_2 | T=25.00 ° 
+after_heatsource | TC_3 | T=25.00 ° 
+after_conduction | TC_0 | T=25.00 ° 
+after_conduction | TC_1 | T=25.00 ° 
+after_conduction | TC_2 | T=25.00 ° 
+after_conduction | TC_3 | T=25.00 ° 
+after_convection | TC_0 | T=25.00 ° 
+after_convection | TC_1 | T=25.00 ° 
+after_convection | TC_2 | T=25.00 ° 
+after_convection | TC_3 | T=25.00 ° 
+No inactive nodes remaining.
+
+--- Block Complete | Block 10, Layer 0 | t=11.024 s ---
+Active: 1976 | Inactive: 0
+Global Tmin/Tmax: 25.00 / 2014.49 °C
+Active Tmax: 2014.49 °C | Substrate Tmax: 2014.49 °C | Deposit Tmax: 1216.29 °C
+Current block Tmin/Mean/Tmax: 55.06 / 55.06 / 55.06 °C
+Hottest node: 269 (substrate), layer=-1, T=2014.49 °C
+Deposited block 10, layer=0 , time=11.02 s, Tmax=2014.49 °C
+Dwell after final layer 1 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+-------------------
+Simulation complete!
+
+Simulation end: 2026-11-20 12:37:37
+
+Simulated process time: 98.37 s 
+
+Computer calculation time: 8.44 s 
+
+Simulation diagnostics exported.
+Thermal stage rows: 98575
+Thermal summary rows: 50
+Statistics rows: 109
+Validation rows: 935
+
+--- Node density 0.02 nodes/mm³ ---
+Experimental dwell duration: 87.346 s
+Loading STL...
+STL loaded in 0.00 seconds. Success!
+Substrate Nodes : 3933
+Deposition Nodes: 30
+Total Nodes     : 3963
+
+Node Validation
+Substrate Nodes : 3933
+Deposition Nodes: 30
+Total Nodes     : 3963
+
+
+Active Nodes    : 3933
+Inactive Nodes  : 30
+
+Minimum Nodes per Block : 3
+Maximum Nodes per Block : 3933
+Average Nodes per Block : 360.27
+
+Requested Density : 0.020 nodes/mm³
+Average Density   : 0.020 nodes/mm³
+
+Minimum Density : 0.020
+Maximum Density : 0.020
+Average Density : 0.020
+
+------ SURFACE NODE STATISTICS ------
+Total nodes: 3963
+Surface nodes: 0
+Surface fraction : 0.00%
+    top: 0
+ bottom: 0
+   left: 0
+  right: 0
+  front: 0
+   back: 0
+-------------------------------------
+Neighborhood radius = 0.003
+Gaussian sigma = 0.0017557654590337126
+
+ Graph assembly time: 0.12 s 
+Adjacency matrix complete.
+
+Degree matrix verification: 
+[0.58217021 0.12422694 0.49901982 0.         0.99200933 0.34139715
+ 1.25412905 0.10244742 0.38350034 0.65461889]
+Computing eigenvectors...
+This could take a while.
+
+Check eigensystem assembly time: 
+Eigen solve: 3.60 s
+
+Eigen decomposition complete.
+
+------ ARC SOURCE MATERIAL PROPERTIES ------
+Reference temperature: 25.00 °C
+Thermal conductivity:  52.4336 W/m-K
+Specific heat:         502.53 J/kg-K
+Thermal diffusivity:   1.329175e-05 m²/s
+Effective arc power:   1609.92 W
+initial | TC_0 | T=25.00 ° 
+initial | TC_1 | T=25.00 ° 
+initial | TC_2 | T=25.00 ° 
+initial | TC_3 | T=25.00 ° 
+----------------------------
+Beginning deposition
+
+Simulation start: 2026-11-20 12:37:42
+----------------------------
+
+------ PROCESS DISCRETIZATION ------
+Deposition length : 140.000 mm
+Blocks per layer  : 10
+Block length: 14.000 mm
+Travel speed: 12.700 mm/s
+Time per block: 1.1024 s
+Layer 1
+Forced surface nodes: 1 
+Free surface nodes: 116
+Max heat-source ΔT: 1129.00 °C | Node 269 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.03514221 0.0386557  0.01259554]
+Current block heat-source ΔT: min=30.06, max=72.44 °C
+after_heatsource | TC_0 | T=25.00 ° 
+after_heatsource | TC_1 | T=25.00 ° 
+after_heatsource | TC_2 | T=25.00 ° 
+after_heatsource | TC_3 | T=25.00 ° 
+after_conduction | TC_0 | T=25.00 ° 
+after_conduction | TC_1 | T=25.00 ° 
+after_conduction | TC_2 | T=25.00 ° 
+after_conduction | TC_3 | T=25.00 ° 
+after_convection | TC_0 | T=25.00 ° 
+after_convection | TC_1 | T=25.00 ° 
+after_convection | TC_2 | T=25.00 ° 
+after_convection | TC_3 | T=25.00 ° 
+Hottest inactive node: 3936 | T=25.00 °C | Layer=0 | Position=[0.05643538 0.03784366 0.01484735]
+
+--- Block Complete | Block 1, Layer 0 | t=1.102 s ---
+Active: 3936 | Inactive: 27
+Global Tmin/Tmax: 25.00 / 1154.00 °C
+Active Tmax: 1154.00 °C | Substrate Tmax: 1154.00 °C | Deposit Tmax: 32.55 °C
+Current block Tmin/Mean/Tmax: 32.25 / 32.43 / 32.55 °C
+Hottest node: 269 (substrate), layer=-1, T=1154.00 °C
+Inactive Tmax: 25.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 1, layer=0 , time=1.10 s, Tmax=1154.00 °C
+Forced surface nodes: 2 
+Free surface nodes: 116
+Max heat-source ΔT: 1097.77 °C | Node 896 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.05184133 0.03894915 0.01204781]
+Current block heat-source ΔT: min=30.06, max=72.44 °C
+after_heatsource | TC_0 | T=25.00 ° 
+after_heatsource | TC_1 | T=25.00 ° 
+after_heatsource | TC_2 | T=25.00 ° 
+after_heatsource | TC_3 | T=25.00 ° 
+after_conduction | TC_0 | T=25.00 ° 
+after_conduction | TC_1 | T=25.00 ° 
+after_conduction | TC_2 | T=25.00 ° 
+after_conduction | TC_3 | T=25.00 ° 
+after_convection | TC_0 | T=25.00 ° 
+after_convection | TC_1 | T=25.00 ° 
+after_convection | TC_2 | T=25.00 ° 
+after_convection | TC_3 | T=25.00 ° 
+Hottest inactive node: 3939 | T=25.00 °C | Layer=0 | Position=[0.07043538 0.03784366 0.01484735]
+
+--- Block Complete | Block 2, Layer 0 | t=2.205 s ---
+Active: 3939 | Inactive: 24
+Global Tmin/Tmax: 25.00 / 1424.89 °C
+Active Tmax: 1424.89 °C | Substrate Tmax: 1424.89 °C | Deposit Tmax: 241.94 °C
+Current block Tmin/Mean/Tmax: 58.71 / 58.73 / 58.74 °C
+Hottest node: 269 (substrate), layer=-1, T=1424.89 °C
+Inactive Tmax: 25.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 2, layer=0 , time=2.20 s, Tmax=1424.89 °C
+Forced surface nodes: 3 
+Free surface nodes: 116
+Max heat-source ΔT: 687.24 °C | Node 92 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.06461579 0.0384449  0.01111256]
+Current block heat-source ΔT: min=30.06, max=72.44 °C
+after_heatsource | TC_0 | T=25.00 ° 
+after_heatsource | TC_1 | T=25.00 ° 
+after_heatsource | TC_2 | T=25.00 ° 
+after_heatsource | TC_3 | T=25.00 ° 
+after_conduction | TC_0 | T=25.00 ° 
+after_conduction | TC_1 | T=25.00 ° 
+after_conduction | TC_2 | T=25.00 ° 
+after_conduction | TC_3 | T=25.00 ° 
+after_convection | TC_0 | T=25.00 ° 
+after_convection | TC_1 | T=25.00 ° 
+after_convection | TC_2 | T=25.00 ° 
+after_convection | TC_3 | T=25.00 ° 
+Hottest inactive node: 3942 | T=25.00 °C | Layer=0 | Position=[0.08443538 0.03784366 0.01484735]
+
+--- Block Complete | Block 3, Layer 0 | t=3.307 s ---
+Active: 3942 | Inactive: 21
+Global Tmin/Tmax: 25.00 / 1577.55 °C
+Active Tmax: 1577.55 °C | Substrate Tmax: 1577.55 °C | Deposit Tmax: 491.63 °C
+Current block Tmin/Mean/Tmax: 69.95 / 69.98 / 69.99 °C
+Hottest node: 269 (substrate), layer=-1, T=1577.55 °C
+Inactive Tmax: 25.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 3, layer=0 , time=3.31 s, Tmax=1577.55 °C
+Forced surface nodes: 4 
+Free surface nodes: 116
+Max heat-source ΔT: 545.51 °C | Node 1584 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.07398682 0.03676935 0.01173638]
+Current block heat-source ΔT: min=30.06, max=72.44 °C
+after_heatsource | TC_0 | T=25.00 ° 
+after_heatsource | TC_1 | T=25.00 ° 
+after_heatsource | TC_2 | T=25.00 ° 
+after_heatsource | TC_3 | T=25.00 ° 
+after_conduction | TC_0 | T=25.00 ° 
+after_conduction | TC_1 | T=25.00 ° 
+after_conduction | TC_2 | T=25.00 ° 
+after_conduction | TC_3 | T=25.00 ° 
+after_convection | TC_0 | T=25.00 ° 
+after_convection | TC_1 | T=25.00 ° 
+after_convection | TC_2 | T=25.00 ° 
+after_convection | TC_3 | T=25.00 ° 
+Hottest inactive node: 3945 | T=25.00 °C | Layer=0 | Position=[0.09843538 0.03784366 0.01484735]
+
+--- Block Complete | Block 4, Layer 0 | t=4.409 s ---
+Active: 3945 | Inactive: 18
+Global Tmin/Tmax: 25.00 / 1683.79 °C
+Active Tmax: 1683.79 °C | Substrate Tmax: 1683.79 °C | Deposit Tmax: 685.47 °C
+Current block Tmin/Mean/Tmax: 51.98 / 51.99 / 52.00 °C
+Hottest node: 269 (substrate), layer=-1, T=1683.79 °C
+Inactive Tmax: 25.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 4, layer=0 , time=4.41 s, Tmax=1683.79 °C
+Forced surface nodes: 5 
+Free surface nodes: 116
+Max heat-source ΔT: 665.97 °C | Node 236 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.08908009 0.03629081 0.01263271]
+Current block heat-source ΔT: min=30.06, max=72.44 °C
+after_heatsource | TC_0 | T=25.00 ° 
+after_heatsource | TC_1 | T=25.00 ° 
+after_heatsource | TC_2 | T=25.00 ° 
+after_heatsource | TC_3 | T=25.00 ° 
+after_conduction | TC_0 | T=25.00 ° 
+after_conduction | TC_1 | T=25.00 ° 
+after_conduction | TC_2 | T=25.00 ° 
+after_conduction | TC_3 | T=25.00 ° 
+after_convection | TC_0 | T=25.00 ° 
+after_convection | TC_1 | T=25.00 ° 
+after_convection | TC_2 | T=25.00 ° 
+after_convection | TC_3 | T=25.00 ° 
+Hottest inactive node: 3948 | T=25.00 °C | Layer=0 | Position=[0.11243538 0.03784366 0.01484735]
+
+--- Block Complete | Block 5, Layer 0 | t=5.512 s ---
+Active: 3948 | Inactive: 15
+Global Tmin/Tmax: 25.00 / 1765.25 °C
+Active Tmax: 1765.25 °C | Substrate Tmax: 1765.25 °C | Deposit Tmax: 810.13 °C
+Current block Tmin/Mean/Tmax: 52.11 / 52.88 / 53.37 °C
+Hottest node: 269 (substrate), layer=-1, T=1765.25 °C
+Inactive Tmax: 25.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 5, layer=0 , time=5.51 s, Tmax=1765.25 °C
+Forced surface nodes: 6 
+Free surface nodes: 116
+Max heat-source ΔT: 1476.33 °C | Node 2837 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.1074551  0.03814822 0.0121923 ]
+Current block heat-source ΔT: min=30.06, max=72.44 °C
+after_heatsource | TC_0 | T=25.00 ° 
+after_heatsource | TC_1 | T=25.00 ° 
+after_heatsource | TC_2 | T=25.00 ° 
+after_heatsource | TC_3 | T=25.00 ° 
+after_conduction | TC_0 | T=25.00 ° 
+after_conduction | TC_1 | T=25.00 ° 
+after_conduction | TC_2 | T=25.00 ° 
+after_conduction | TC_3 | T=25.00 ° 
+after_convection | TC_0 | T=25.00 ° 
+after_convection | TC_1 | T=25.00 ° 
+after_convection | TC_2 | T=25.00 ° 
+after_convection | TC_3 | T=25.00 ° 
+Hottest inactive node: 3951 | T=25.00 °C | Layer=0 | Position=[0.12643538 0.03784366 0.01484735]
+
+--- Block Complete | Block 6, Layer 0 | t=6.614 s ---
+Active: 3951 | Inactive: 12
+Global Tmin/Tmax: 25.00 / 1831.30 °C
+Active Tmax: 1831.30 °C | Substrate Tmax: 1831.30 °C | Deposit Tmax: 901.95 °C
+Current block Tmin/Mean/Tmax: 33.08 / 33.56 / 33.87 °C
+Hottest node: 269 (substrate), layer=-1, T=1831.30 °C
+Inactive Tmax: 25.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 6, layer=0 , time=6.61 s, Tmax=1831.30 °C
+Forced surface nodes: 7 
+Free surface nodes: 116
+Max heat-source ΔT: 601.53 °C | Node 337 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.1218581  0.03602614 0.01206578]
+Current block heat-source ΔT: min=30.06, max=72.44 °C
+after_heatsource | TC_0 | T=25.00 ° 
+after_heatsource | TC_1 | T=25.00 ° 
+after_heatsource | TC_2 | T=25.00 ° 
+after_heatsource | TC_3 | T=25.00 ° 
+after_conduction | TC_0 | T=25.00 ° 
+after_conduction | TC_1 | T=25.00 ° 
+after_conduction | TC_2 | T=25.00 ° 
+after_conduction | TC_3 | T=25.00 ° 
+after_convection | TC_0 | T=25.00 ° 
+after_convection | TC_1 | T=25.00 ° 
+after_convection | TC_2 | T=25.00 ° 
+after_convection | TC_3 | T=25.00 ° 
+Hottest inactive node: 3954 | T=25.00 °C | Layer=0 | Position=[0.14043538 0.03784366 0.01484735]
+
+--- Block Complete | Block 7, Layer 0 | t=7.717 s ---
+Active: 3954 | Inactive: 9
+Global Tmin/Tmax: 25.00 / 1886.84 °C
+Active Tmax: 1886.84 °C | Substrate Tmax: 1886.84 °C | Deposit Tmax: 974.58 °C
+Current block Tmin/Mean/Tmax: 47.51 / 47.54 / 47.56 °C
+Hottest node: 269 (substrate), layer=-1, T=1886.84 °C
+Inactive Tmax: 25.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 7, layer=0 , time=7.72 s, Tmax=1886.84 °C
+Forced surface nodes: 8 
+Free surface nodes: 116
+Max heat-source ΔT: 669.46 °C | Node 3162 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.13067604 0.03893868 0.01214631]
+Current block heat-source ΔT: min=30.06, max=72.44 °C
+after_heatsource | TC_0 | T=25.00 ° 
+after_heatsource | TC_1 | T=25.00 ° 
+after_heatsource | TC_2 | T=25.00 ° 
+after_heatsource | TC_3 | T=25.00 ° 
+after_conduction | TC_0 | T=25.00 ° 
+after_conduction | TC_1 | T=25.00 ° 
+after_conduction | TC_2 | T=25.00 ° 
+after_conduction | TC_3 | T=25.00 ° 
+after_convection | TC_0 | T=25.00 ° 
+after_convection | TC_1 | T=25.00 ° 
+after_convection | TC_2 | T=25.00 ° 
+after_convection | TC_3 | T=25.00 ° 
+Hottest inactive node: 3957 | T=25.00 °C | Layer=0 | Position=[0.15443538 0.03784366 0.01484735]
+
+--- Block Complete | Block 8, Layer 0 | t=8.819 s ---
+Active: 3957 | Inactive: 6
+Global Tmin/Tmax: 25.00 / 1969.80 °C
+Active Tmax: 1969.80 °C | Substrate Tmax: 1969.80 °C | Deposit Tmax: 1034.65 °C
+Current block Tmin/Mean/Tmax: 69.95 / 69.98 / 69.99 °C
+Hottest node: 2837 (substrate), layer=-1, T=1969.80 °C
+Inactive Tmax: 25.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 8, layer=0 , time=8.82 s, Tmax=1969.80 °C
+Forced surface nodes: 9 
+Free surface nodes: 116
+Max heat-source ΔT: 715.73 °C | Node 3139 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.14972289 0.04021289 0.01239331]
+Current block heat-source ΔT: min=30.06, max=72.44 °C
+after_heatsource | TC_0 | T=25.00 ° 
+after_heatsource | TC_1 | T=25.00 ° 
+after_heatsource | TC_2 | T=25.00 ° 
+after_heatsource | TC_3 | T=25.00 ° 
+after_conduction | TC_0 | T=25.00 ° 
+after_conduction | TC_1 | T=25.00 ° 
+after_conduction | TC_2 | T=25.00 ° 
+after_conduction | TC_3 | T=25.00 ° 
+after_convection | TC_0 | T=25.00 ° 
+after_convection | TC_1 | T=25.00 ° 
+after_convection | TC_2 | T=25.00 ° 
+after_convection | TC_3 | T=25.00 ° 
+Hottest inactive node: 3960 | T=25.00 °C | Layer=0 | Position=[0.16843538 0.03784366 0.01484735]
+
+--- Block Complete | Block 9, Layer 0 | t=9.921 s ---
+Active: 3960 | Inactive: 3
+Global Tmin/Tmax: 25.00 / 2081.05 °C
+Active Tmax: 2081.05 °C | Substrate Tmax: 2081.05 °C | Deposit Tmax: 1085.84 °C
+Current block Tmin/Mean/Tmax: 58.71 / 58.73 / 58.74 °C
+Hottest node: 2837 (substrate), layer=-1, T=2081.05 °C
+Inactive Tmax: 25.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 9, layer=0 , time=9.92 s, Tmax=2081.05 °C
+Forced surface nodes: 10 
+Free surface nodes: 116
+Max heat-source ΔT: 1016.50 °C | Node 1185 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.16237863 0.03796887 0.0117582 ]
+Current block heat-source ΔT: min=30.06, max=72.44 °C
+after_heatsource | TC_0 | T=25.00 ° 
+after_heatsource | TC_1 | T=25.00 ° 
+after_heatsource | TC_2 | T=25.00 ° 
+after_heatsource | TC_3 | T=25.00 ° 
+after_conduction | TC_0 | T=25.00 ° 
+after_conduction | TC_1 | T=25.00 ° 
+after_conduction | TC_2 | T=25.00 ° 
+after_conduction | TC_3 | T=25.00 ° 
+after_convection | TC_0 | T=25.00 ° 
+after_convection | TC_1 | T=25.00 ° 
+after_convection | TC_2 | T=25.00 ° 
+after_convection | TC_3 | T=25.00 ° 
+No inactive nodes remaining.
+
+--- Block Complete | Block 10, Layer 0 | t=11.024 s ---
+Active: 3963 | Inactive: 0
+Global Tmin/Tmax: 25.00 / 2165.43 °C
+Active Tmax: 2165.43 °C | Substrate Tmax: 2165.43 °C | Deposit Tmax: 1130.44 °C
+Current block Tmin/Mean/Tmax: 44.28 / 44.29 / 44.30 °C
+Hottest node: 2837 (substrate), layer=-1, T=2165.43 °C
+Deposited block 10, layer=0 , time=11.02 s, Tmax=2165.43 °C
+Dwell after final layer 1 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+dwell | TC_0 | T=25.00 ° 
+dwell | TC_1 | T=25.00 ° 
+dwell | TC_2 | T=25.00 ° 
+dwell | TC_3 | T=25.00 ° 
+-------------------
+Simulation complete!
+
+Simulation end: 2026-11-20 12:38:23
+
+Simulated process time: 98.37 s 
+
+Computer calculation time: 41.16 s 
+
+Simulation diagnostics exported.
+Thermal stage rows: 197475
+Thermal summary rows: 50
+Statistics rows: 109
+Validation rows: 935
+
+CONVERGENCE SUMMARY
+
+ density  epsilon_m       gain  n_nodes  n_components_full_graph  largest_component_fraction  isolated_nodes  mean_neighbors  graph_seconds  total_seconds  TC_0_RMSE_C  TC_0_peak_difference_C  TC_1_RMSE_C  TC_1_peak_difference_C  TC_2_RMSE_C  TC_2_peak_difference_C  TC_3_RMSE_C  TC_3_peak_difference_C  RMSE_vs_finest_C  max_peak_difference_C  passes_tolerance  reference_density
+    0.01      0.003 10000000.0     1976                     1145                    0.006579             754        0.998988       0.971208      10.451213 1.829447e-10            3.057750e-10 1.817508e-11            8.654411e-12 3.955889e-11            6.314593e-11 7.931858e-11            1.195737e-10      1.020483e-10           3.057750e-10              True               0.02
+    0.02      0.003 10000000.0     3963                     1126                    0.025990             545        2.025738       3.778043      46.880376 0.000000e+00            0.000000e+00 0.000000e+00            0.000000e+00 0.000000e+00            0.000000e+00 0.000000e+00            0.000000e+00      0.000000e+00           0.000000e+00              True               0.02
+
+============================================================
+MESH CONVERGENCE COMPLETE
+Selected node density: 0.010000 nodes/mm³
+Actual nodes: 1976
+RMSE vs finest: 0.0000 °C
+Starting graph calibration...
+============================================================
+Selected density saved to: C:\Users\khanlon6\GRAPH_THERMAL_MODEL\Validation\Results\MeshConvergence\selected_density.csv
