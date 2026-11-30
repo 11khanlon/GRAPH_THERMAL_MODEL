@@ -77,7 +77,7 @@ BUILD = {
     "stl_file": r"C:\\Users\\khanlon6\GRAPH_THERMAL_MODEL\\STL\\SingleTrak.stl",  #insertfile 
     #"stl_file": r"C:\\Users\\Kayleigh\\GraphThermalModel\\STL\\SingleTrak.stl",  #insertfile 
 
-    "substrate_length": 170.0e-3,    #m
+    "substrate_length": 203.2e-3,    #m
     "substrate_width": 76.20e-3,      #m
     "substrate_height": 12.7e-3,     #m
 
@@ -87,8 +87,8 @@ BUILD = {
 
     "blocks_per_layer": 10,   #simulation blocks. 10 blocks per layer
     
-    "bead_length": 140/1000,  #m
-    "x_start": 15.207/1000   #m
+    "bead_length": 152.4/1000,  #m
+    "x_start": 25.2/1000   #m
 }
 
 #----------- BLOCK DISCRETIZATION ---------------
@@ -121,29 +121,29 @@ SENSORS = {
 
     #Thermocouple1
     "TC_0": {
-        "x": 135.80e-3,
+        "x": 155.4e-3,
         "y": 8.382e-3,
         "z": 0,
         "region": "substrate"
     },
 
     "TC_1": {
-            "x": 135.80e-3,
-            "y": 59.436e-3,
+            "x": 155.4e-3,
+            "y": 67.818e-3,
             "z": 0,
             "region": "substrate"
         },
 
     "TC_2": {
-                "x": 34.20e-3,
+                "x": 29.5e-3,
                 "y": 8.382e-3,
                 "z": 0,
                 "region": "substrate"
             },
 
     "TC_3": {
-                "x": 34.20e-3,
-                "y": 59.436e-3,
+                "x": 29.5e-3,
+                "y": 67.818e-3,
                 "z": 0,
                 "region": "substrate"
             }

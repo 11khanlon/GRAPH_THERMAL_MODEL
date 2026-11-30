@@ -1,4 +1,9 @@
 node_density,status
 0.01,ok
-0.05,ok
 0.1,ok
+0.2,ok
+0.35,"failed: Unable to allocate 35.8 GiB for an array with shape (69336, 69336) and data type float64"
+0.5,"failed: Unable to allocate 73.1 GiB for an array with shape (99052, 99052) and data type float64"
+0.6,"failed: Unable to allocate 105. GiB for an array with shape (118867, 118867) and data type float64"
+0.7,"failed: Unable to allocate 143. GiB for an array with shape (138681, 138681) and data type float64"
+0.8,"failed: Unable to allocate 187. GiB for an array with shape (158486, 158486) and data type float64"
