@@ -1,81 +1,51 @@
-"""Calibrate graph neighborhood radius and spectral conduction gain against steel Pass 1 TC data.
-
-Run from your project environment: python calibrate_graph.py
-This script uses simulation_runner.py and mesh_convergence.py output.
+"""Calibrate a selected steel graph mesh; run beside revised mesh_convergence.py.
+Requires scipy, numpy, pandas, matplotlib and scikit-learn (Bayesian mode).
 """
 from pathlib import Path
+from datetime import datetime
+import time
 import traceback
-
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-
-from config import GRAPH
+import matplotlib.pyplot as plt
+from scipy.special import ndtr
+from config import BUILD
 from simulation_runner import run_simulation, PROBE_NAMES
-
-TC_COLUMNS = ("ch0", "ch1", "ch2", "ch3")
-TC_NAMES = PROBE_NAMES
-
-EPSILON_VALUES = np.array([1, 3.0, 4.0, 5, 6.5, 12, 30]) * 1e-3  # meters
-#np.array([4.0, 4.75, 5.5]) 
-
-GAIN_VALUES = np.array([1e5, 3e5, 1e6, 1e7, 5e7, 1e8])       # m^-2
-#np.array([ 3e6, 1e7, 1e8]) 
-
-
-# At least this fraction of the baseline's valid experimental comparison samples must remain comparable in each candidate. No time-delay fitting is performed
-MIN_COVERAGE = 0.95
-# Set to an integer only if your node generator uses NumPy's global random state.
-NODE_SEED = 12345
-
-from pathlib import Path
-import pandas as pd
-
-def selected_density():
-    summary_file = (
-        Path(__file__).resolve().parents[2]
-        / "Validation"
-        / "Results"
-        / "MeshConvergence"
-        / "mesh_convergence_summary.csv"
-    )
-
-    df = pd.read_csv(summary_file)
-
-    # Exclude the finest mesh (zero self-error)
-    candidates = df.sort_values("density").iloc[:-1]
-
-    # Find candidates that passed convergence
-    acceptable = candidates.loc[
-        candidates["passes_tolerance"]
-        .astype(str)
-        .str.lower()
-        .eq("true")
-    ]
-
-    if acceptable.empty:
-        raise ValueError("No node density passed the convergence tolerances.")
-
-    # Select lowest acceptable density
-    density = float(acceptable.iloc[0]["density"])
-    print(f"Selected node density: {density:.6f} nodes/mm³")
-
-    return density
-
+from mesh_convergence import preflight, RANDOM_SEED
 
 PROJECT_DIR = Path(__file__).resolve().parents[2]
+MESH_DIR = PROJECT_DIR / 'Validation/Results/MeshConvergence'
+OUTPUT_DIR = PROJECT_DIR / 'Validation/Results/Calibration'
+TC_COLUMNS = ('ch0', 'ch1', 'ch2', 'ch3')
+METHOD = 'bayesian'  # or 'grid'
+OBJECTIVE = 'worst'  # worst, mean, pooled
+ETA_BOUNDS = (1.0, 4.0)
+LOG_GAMMA_BOUNDS = (-1.0, 3.0)
+N_INITIAL = 6
+MAX_EVALUATIONS = 16  # full simulation attempts, including failures
+MAX_PROPOSALS = 100
+OPT_SEED = 42
+MIN_COVERAGE = 0.95
+MIN_SAMPLES = 3
+# Optional predeclared fit acceptance threshold, not a convergence tolerance.
+MAX_ACCEPTABLE_TC_RMSE_C = None
+GRID_ETA = np.linspace(*ETA_BOUNDS, 7)
+GRID_LOG_GAMMA = np.linspace(*LOG_GAMMA_BOUNDS, 6)
 
-OUTPUT_DIR = (
-    PROJECT_DIR
-    / "Validation"
-    / "Results"
-    / "Calibration"
-)
 
-OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+def selected_mesh():
+    df = pd.read_csv(MESH_DIR / 'selected_density.csv')
+    if len(df) != 1:
+        raise ValueError('Expected one confirmed selected mesh')
+    r = df.iloc[0]
+    for key in ('passes_tolerance', 'feasible'):
+        if str(r[key]).lower() != 'true':
+            raise ValueError(f'Selected mesh did not pass {key}')
+    d = float(r['node_density'])
+    if not np.isfinite(d) or d <= 0:
+        raise ValueError('Invalid selected density')
+    return r
 
-
-#Find the supplied Pass 1 CSV under a project parent directory
 def find_data_file():
     checked = []
     for root in (PROJECT_DIR, *list(PROJECT_DIR.parents)[:4]):
@@ -121,174 +91,119 @@ def load_experimental_data():
     return df
 
 
-def compare_temperatures(experimental, sim_time, sim_temperature,
-                         reference_counts=None):
-    """RMSE with fixed time alignment and a coverage check per channel."""
-    exp_time = experimental["RelativeTime_s"].to_numpy(dtype=float)
-    sim_time = np.asarray(sim_time, dtype=float)
-    sim_temperature = np.asarray(sim_temperature, dtype=float)
-    if sim_temperature.shape != (len(sim_time), 4):
-        raise ValueError("Simulation temperatures must have shape (N, 4)")
-    if len(sim_time) < 2 or np.any(np.diff(sim_time) <= 0):
-        raise ValueError("Simulation times must be strictly increasing")
 
-    all_errors = []
-    counts = []
-    for k, channel in enumerate(TC_COLUMNS):
-        measured = experimental[channel].to_numpy(dtype=float)
-        # Keep a fixed experimental window: all measured samples between
-        # simulation start and the experiment's last timestamp.
-        reference_mask = np.isfinite(measured) & (exp_time >= 0)
-        reference_count = int(reference_mask.sum())
-        if reference_count == 0:
-            counts.append(0)
-            continue
-        finite = np.isfinite(sim_temperature[:, k])
-        if finite.sum() < 2:
-            return np.inf, counts + [0], reference_count
-        valid = (reference_mask & (exp_time >= sim_time[0]) &
-                 (exp_time <= sim_time[-1]))
-        # Do not silently bridge invalid simulated samples.
-        query = exp_time[valid]
-        if query.size == 0:
-            return np.inf, counts + [0], reference_count
-        predicted = np.interp(query, sim_time, sim_temperature[:, k])
+def metrics(experimental, t, y):
+    t, y = np.asarray(t, float), np.asarray(y, float)
+    if t.ndim != 1 or len(t)<2 or not np.isfinite(t).all() or np.any(np.diff(t)<=0) or y.shape != (len(t),4):
+        raise ValueError('Invalid simulation history')
+    et = experimental.RelativeTime_s.to_numpy(float)
+    row, errors, rmses = {}, [], []
+    for k, ch in enumerate(TC_COLUMNS):
+        obs = experimental[ch].to_numpy(float)
+        valid = np.isfinite(obs) & np.isfinite(et)
+        q, measured = et[valid], obs[valid]
+        predicted = np.interp(q,t,y[:,k],left=np.nan,right=np.nan)
         ok = np.isfinite(predicted)
-        count = int(ok.sum())
-        counts.append(count)
-        needed = (reference_counts[k] if reference_counts is not None
-                  else reference_count)
-        if needed > 0 and count < MIN_COVERAGE * needed:
-            return np.inf, counts, reference_count
-        if count:
-            all_errors.extend((predicted[ok] - measured[valid][ok]).tolist())
-    if not all_errors:
-        return np.inf, counts, 0
-    return float(np.sqrt(np.mean(np.square(all_errors)))), counts, len(all_errors)
+        if len(q)<MIN_SAMPLES or ok.sum()<max(MIN_SAMPLES,MIN_COVERAGE*len(q)):
+            raise ValueError(f'Insufficient coverage for {ch}')
+        q, measured, predicted = q[ok], measured[ok], predicted[ok]
+        e = predicted-measured
+        rmse = float(np.sqrt(np.mean(e**2)))
+        errors.extend(e); rmses.append(rmse)
+        row.update({f'{ch}_RMSE_C':rmse, f'{ch}_bias_C':float(e.mean()),
+                    f'{ch}_peak_error_C':float(predicted.max()-measured.max()),
+                    f'{ch}_peak_time_error_s':float(q[np.argmax(predicted)]-q[np.argmax(measured)]),
+                    f'{ch}_coverage':float(ok.mean()), f'n_{ch}':len(e)})
+    row.update(RMSE_C=float(np.sqrt(np.mean(np.square(errors)))), mean_TC_RMSE_C=float(np.mean(rmses)), worst_TC_RMSE_C=float(max(rmses)), samples_compared=len(errors))
+    row['objective_C']=row[{'worst':'worst_TC_RMSE_C','mean':'mean_TC_RMSE_C','pooled':'RMSE_C'}[OBJECTIVE]]
+    return row
 
 
-# Mesh convergence must be run first. This is a numerical-resolution choice,
-# not an optimization over experimental error.
-MESH_SUMMARY = PROJECT_DIR / "Validation" / "Results" / "MeshConvergence" / "mesh_convergence_summary.csv"
-NODE_DENSITY = None  # Set an explicit density to override automatic selection.
+def save_best(experimental, r, t, y, out):
+    pd.DataFrame([r]).to_csv(out/'best_parameters.csv',index=False)
+    np.savez_compressed(out/'best_fit_probe_history.npz',time=t,temperature=y,epsilon=r['epsilon_m'],gain=r['gain'],rmse=r['RMSE_C'])
+    fig, axes=plt.subplots(2,2,figsize=(13,8),sharex=True)
+    for k,ax in enumerate(axes.flat):
+        ch=TC_COLUMNS[k]
+        ax.plot(experimental.RelativeTime_s,experimental[ch],label='Experimental',color='black')
+        ax.plot(t,y[:,k],label='Simulated',color='tab:red')
+        ax.set(title=f'{PROBE_NAMES[k]} / {ch}: RMSE {r[ch+"_RMSE_C"]:.2f} °C',xlabel='Time since deposition start (s)',ylabel='Temperature (°C)'); ax.grid(alpha=.3); ax.legend()
+    fig.suptitle(f"Best tested fit: epsilon={r['epsilon_mm']:.3f} mm, gain={r['gain']:.3g}, {OBJECTIVE} RMSE={r['objective_C']:.3f} °C")
+    fig.tight_layout(); fig.savefig(out/'best_fit_thermocouples.png',dpi=180); plt.close(fig)
 
 
-def per_tc_rmse(experimental, sim_time, sim_temperature):
-    """Diagnostics only; original pooled-RMSE objective is unchanged."""
-    exp_time = experimental["RelativeTime_s"].to_numpy(dtype=float)
-    metrics = {}
-    for k, channel in enumerate(TC_COLUMNS):
-        measured = experimental[channel].to_numpy(dtype=float)
-        valid = (np.isfinite(measured) & (exp_time >= sim_time[0])
-                 & (exp_time <= sim_time[-1]))
-        if not np.any(valid):
-            metrics[f"{channel}_RMSE_C"] = np.nan
-            continue
-        predicted = np.interp(exp_time[valid], sim_time, sim_temperature[:, k])
-        valid_pairs = np.isfinite(predicted)
-        errors = predicted[valid_pairs] - measured[valid][valid_pairs]
-        metrics[f"{channel}_RMSE_C"] = (float(np.sqrt(np.mean(errors**2)))
-                                         if len(errors) else np.nan)
-    return metrics
+def plot_progress(rows,out):
+    df=pd.DataFrame(rows); good=df[df.status=='ok'].copy()
+    if good.empty: return
+    fig,ax=plt.subplots(); ax.plot(good.evaluation,good.objective_C,'o',label='Evaluated'); ax.plot(good.evaluation,good.objective_C.cummin(),label='Best so far'); ax.set(xlabel='Full simulation attempt',ylabel='Objective (°C)'); ax.legend(); fig.tight_layout(); fig.savefig(out/'optimization_progress.png',dpi=180); plt.close(fig)
+    fig,axes=plt.subplots(2,2,figsize=(11,8))
+    for ch,ax in zip(TC_COLUMNS,axes.flat):
+        sc=ax.scatter(good.eta,good.log_gamma,c=good[ch+'_RMSE_C']); fig.colorbar(sc,ax=ax,label='RMSE (°C)'); ax.set(xlabel='eta',ylabel='log10(gamma)',title=ch)
+    fig.tight_layout(); fig.savefig(out/'individual_tc_parameter_maps.png',dpi=180); plt.close(fig)
+    fig,ax=plt.subplots(); sc=ax.scatter(good.eta,good.log_gamma,c=good.objective_C); fig.colorbar(sc,ax=ax,label='Objective (°C)'); ax.set(xlabel='eta',ylabel='log10(gamma)'); fig.tight_layout(); fig.savefig(out/'objective_parameter_map.png',dpi=180); plt.close(fig)
+    pd.DataFrame([good.loc[good[ch+'_RMSE_C'].idxmin()].to_dict() | {'optimized_channel':ch} for ch in TC_COLUMNS]).to_csv(out/'individual_tc_best_candidates.csv',index=False)
 
 
-def run_candidate(epsilon, gain, density):
-    """Use the shared runner, rather than duplicating graph/deposition setup."""
-    result = run_simulation(node_density=density, epsilon=epsilon, gain=gain,
-                            seed=NODE_SEED)
-    # Preserve the original calibration behavior: no graph-connectivity filter.
-    return result["time"], result["temperature"]
+def calibrate_graph(experimental, mesh, out):
+    d=float(mesh.node_density); h=d**(-1/3)*1e-3
+    lo=np.array([ETA_BOUNDS[0],LOG_GAMMA_BOUNDS[0]]); hi=np.array([ETA_BOUNDS[1],LOG_GAMMA_BOUNDS[1]])
+    rng=np.random.default_rng(OPT_SEED)
+    if METHOD=='bayesian':
+        from sklearn.gaussian_process import GaussianProcessRegressor
+        from sklearn.gaussian_process.kernels import ConstantKernel, Matern
+    elif METHOD!='grid': raise ValueError('Unknown METHOD')
+    if OBJECTIVE not in ('worst','mean','pooled'): raise ValueError('Unknown OBJECTIVE')
+    anchor=np.array([float(mesh.eta),np.log10(float(mesh.gamma))]); anchor=np.clip(anchor,lo,hi)
+    grid=iter((np.array([a,b]) for a in GRID_ETA for b in GRID_LOG_GAMMA))
+    rows=[]; seen=[]; X=[]; Y=[]; best=np.inf; attempts=0
+    for proposal in range(1,MAX_PROPOSALS+1):
+        if METHOD=='grid':
+            x=next(grid,None)
+            if x is None: break
+        else:
+            if attempts>=MAX_EVALUATIONS: break
+            if not seen: x=anchor
+            elif len(X)<N_INITIAL: x=rng.uniform(lo,hi)
+            else:
+                gp=GaussianProcessRegressor(kernel=ConstantKernel(1.0)*Matern(length_scale=[.3,.3],nu=1.5),alpha=1e-6,normalize_y=True,random_state=OPT_SEED,n_restarts_optimizer=2)
+                gp.fit(np.asarray(X),Y)
+                pool=rng.random((4096,2)); mu,s=gp.predict(pool,return_std=True)
+                improvement=min(Y)-mu-.01; z=improvement/np.maximum(s,1e-12)
+                ei=improvement*ndtr(z)+s*np.exp(-z*z/2)/np.sqrt(2*np.pi)
+                # Avoid repeated proposals, including previously rejected graphs.
+                for old in seen: ei[np.linalg.norm(pool-old,axis=1)<.015]=-np.inf
+                x=lo+(hi-lo)*pool[np.argmax(ei)]
+        u=(x-lo)/(hi-lo)
+        if any(np.linalg.norm(u-v)<1e-8 for v in seen): continue
+        seen.append(u); eta,lg=map(float,x); gamma=10**lg; eps=eta*h; gain=gamma/h**2
+        r=dict(proposal=proposal,node_density=d,density=d,characteristic_spacing_mm=h*1000,eta=eta,log_gamma=lg,gamma=gamma,epsilon_m=eps,epsilon_mm=eps*1000,gain=gain,objective=OBJECTIVE,seed=RANDOM_SEED)
+        started=time.perf_counter()
+        try:
+            f=preflight(r); r.update(f)
+            if not f['feasible']: r['status']='rejected: '+f['status']
+            elif int(f['n_nodes'])!=int(mesh.n_nodes): r['status']='rejected: mesh node count changed'
+            else:
+                attempts+=1; r['evaluation']=attempts
+                sim=run_simulation(node_density=d,epsilon=eps,gain=gain,seed=RANDOM_SEED)
+                if sim['n_nodes']!=f['n_nodes'] or sim['n_components_full_graph']!=1 or sim['isolated_nodes']!=0: raise ValueError('Runner graph failed feasibility check')
+                t,y=sim['time'],sim['temperature']; r.update(metrics(experimental,t,y)); r['status']='ok'; r['total_seconds']=sim['total_seconds']
+                X.append(u); Y.append(r['objective_C'])
+                r['fit_accepted']=('not assessed' if MAX_ACCEPTABLE_TC_RMSE_C is None else r['worst_TC_RMSE_C']<=MAX_ACCEPTABLE_TC_RMSE_C)
+                pd.DataFrame({'time_s':t,**{ch:y[:,k] for k,ch in enumerate(TC_COLUMNS)}}).to_csv(out/f'history_{attempts:03d}.csv',index=False)
+                if r['objective_C']<best: best=r['objective_C']; save_best(experimental,r,t,y,out)
+        except Exception as exc:
+            r['status']=f'error: {exc}'; traceback.print_exc(limit=2)
+        r['wall_seconds']=time.perf_counter()-started; rows.append(r)
+        pd.DataFrame(rows).to_csv(out/'graph_calibration_results.csv',index=False)
+        print(f"Proposal {proposal}, attempts {attempts}: eta={eta:.3f}, gain={gain:.3g}, {r['status']}, objective={r.get('objective_C',np.nan):.3f}",flush=True)
+    plot_progress(rows,out)
+    if not np.isfinite(best): raise RuntimeError('No feasible calibration result; inspect candidate CSV')
+    print('Best tested objective:',best,'°C. Recheck convergence with calibrated parameters before validation.')
 
 
-def save_best_fit_plot(experimental, sim_time, sim_temperature, epsilon, gain, rmse):
-    fig, axes = plt.subplots(2, 2, figsize=(13, 8), sharex=True)
-    for k, ax in enumerate(axes.flat):
-        ax.plot(experimental["RelativeTime_s"], experimental[TC_COLUMNS[k]],
-                label="Experimental", color="black", lw=1.3)
-        ax.plot(sim_time, sim_temperature[:, k],
-                label="Simulated", color="tab:red", lw=1.3)
-        ax.set_title(f"{TC_NAMES[k]} / {TC_COLUMNS[k]}")
-        ax.set_xlabel("Time since deposition start (s)")
-        ax.set_ylabel("Temperature (°C)")
-        ax.grid(alpha=0.3)
-        ax.legend()
-    fig.suptitle(f"Best graph fit: ε={epsilon * 1e3:.3f} mm, "
-                 f"g={gain:.3g} m⁻², RMSE={rmse:.3f} °C")
-    fig.tight_layout()
-    fig.savefig(OUTPUT_DIR / "best_fit_thermocouples.png", dpi=200)
-    plt.close(fig)
-
-
-def save_rmse_heatmap(results):
-    table = results.pivot(index="epsilon_mm", columns="gain", values="RMSE_C")
-    fig, ax = plt.subplots(figsize=(9, 5))
-    values = table.to_numpy(dtype=float)
-    image = ax.imshow(np.ma.masked_invalid(values), origin="lower", aspect="auto")
-    ax.set_xticks(range(len(table.columns)), [f"{v:.1e}" for v in table.columns])
-    ax.set_yticks(range(len(table.index)), [f"{v:g}" for v in table.index])
-    ax.set_xlabel("Gain g (m⁻²)")
-    ax.set_ylabel("Neighborhood radius ε (mm)")
-    ax.set_title("Thermocouple RMSE (°C)")
-    fig.colorbar(image, ax=ax, label="RMSE (°C)")
-    fig.tight_layout()
-    fig.savefig(OUTPUT_DIR / "rmse_heatmap.png", dpi=200)
-    plt.close(fig)
-
-
-def calibrate_graph(experimental, density):
-    rows = []
-    best = None
-    # Require each candidate to cover nearly all recorded samples for each TC.
-    reference_counts = [int(experimental[c].notna().sum()) for c in TC_COLUMNS]
-    for epsilon in EPSILON_VALUES:
-        for gain in GAIN_VALUES:
-            print(f"\nTesting epsilon={epsilon * 1e3:.3f} mm; gain={gain:.3e}", flush=True)
-            try:
-                times, temperatures = run_candidate(epsilon, gain, density)
-                rmse, counts, n_compared = compare_temperatures(
-                    experimental, times, temperatures, reference_counts
-                )
-                status = "ok" if np.isfinite(rmse) else "insufficient coverage"
-                if np.isfinite(rmse) and (best is None or rmse < best[0]):
-                    best = (rmse, epsilon, gain, times.copy(), temperatures.copy())
-            except Exception as exc:
-                print(f"Candidate failed: {exc}")
-                traceback.print_exc(limit=2)
-                rmse, counts, n_compared = np.inf, [], 0
-                status = f"error: {type(exc).__name__}: {exc}"
-            tc_metrics = (per_tc_rmse(experimental, times, temperatures)
-                          if status in ("ok", "insufficient coverage") else {})
-            rows.append({
-                "node_density": density,
-                "epsilon_m": epsilon,
-                "epsilon_mm": epsilon * 1e3,
-                "gain": gain,
-                "RMSE_C": rmse,
-                "samples_compared": n_compared,
-                "status": status,
-                **tc_metrics,
-                **{f"n_{name}": counts[k] if k < len(counts) else 0
-                   for k, name in enumerate(TC_COLUMNS)},
-            })
-            pd.DataFrame(rows).to_csv(OUTPUT_DIR / "graph_calibration_results.csv", index=False)
-            print(f"RMSE={rmse:.4f} °C | {status}", flush=True)
-    results = pd.DataFrame(rows).sort_values("RMSE_C", kind="stable")
-    if best is not None:
-        rmse, epsilon, gain, times, temperatures = best
-        save_best_fit_plot(experimental, times, temperatures, epsilon, gain, rmse)
-        np.savez_compressed(OUTPUT_DIR / "best_fit_probe_history.npz",
-                            time=times, temperature=temperatures,
-                            epsilon=epsilon, gain=gain, rmse=rmse)
-    if results["RMSE_C"].notna().any() and np.isfinite(results["RMSE_C"]).any():
-        save_rmse_heatmap(results)
-    return results
-
-
-if __name__ == "__main__":
-    experimental = load_experimental_data()
-    density = selected_density()
-    print(f"Using node density: {density:g} nodes/mm³")
-    results = calibrate_graph(experimental, density)
-    print("\nBEST CANDIDATES")
-    print(results.head(10).to_string(index=False))
-    print(f"\nResults directory: {OUTPUT_DIR}")
+if __name__=='__main__':
+    mesh=selected_mesh(); experimental=load_experimental_data()
+    out=OUTPUT_DIR/f'{METHOD}_{datetime.now():%Y%m%d_%H%M%S_%f}'; out.mkdir(parents=True)
+    print('STL:',BUILD['stl_file'],'Selected density:',mesh.node_density,'Output:',out)
+    print('Verify STL, probe coordinates, and time synchronization before interpreting calibration.')
+    calibrate_graph(experimental,mesh,out)

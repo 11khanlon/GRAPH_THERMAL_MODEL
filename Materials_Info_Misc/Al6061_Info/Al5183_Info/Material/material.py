@@ -2,7 +2,7 @@
 
 
 import numpy as np
-from config import MATERIAL
+from Materials_Info_Misc.Al6061_Info.Al5183_Info.Material.config import MATERIAL
 
 class Al6061Material:
 

@@ -1,302 +1,237 @@
-"""Node-density convergence study for the steel graph thermal model.
- Run: python mesh_convergence.py
-
-Numerical convergence is measured against the finest simulated node density, NOT against experimental TC data. Epsilon/gain are held fixed by default.
+"""Numerical feasibility and successive-resolution convergence (no experimental data).
+Run beside config.py and simulation_runner.py. Review STL and settings first.
 """
 from __future__ import annotations
-import traceback
-import subprocess
 import sys
+import time
+import traceback
 from pathlib import Path
-from contextlib import redirect_stdout, redirect_stderr
 from datetime import datetime
+from contextlib import redirect_stdout, redirect_stderr
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from scipy.spatial import cKDTree
+from scipy.sparse.csgraph import connected_components
+from config import GRAPH, BUILD
+import simulation_runner as runner
 
-from config import GRAPH
-from simulation_runner import run_simulation, PROBE_NAMES
-
-# ------------------------- USER SETTINGS -------------------------
-# Density in nodes/mm^3. Start modestly; full graph eigensystems can be costly
-NODE_DENSITIES = [.01, 0.1, 0.2, 0.35, 0.5, 0.6, 0.7, 0.8]
-
-# First study: fixed epsilon and gain from config.py.
-# If True, epsilon scales with characteristic node spacing (different study).
-SCALE_EPSILON_WITH_SPACING = False
-
-# Only used when SCALE_EPSILON_WITH_SPACING=True.
-# epsilon = EPSILON_SPACING_RATIO * density**(-1/3) [mm].
-EPSILON_SPACING_RATIO = 3.0
-
+PROBE_NAMES = runner.PROBE_NAMES
+NODE_DENSITIES = [.01, .02]
+#[.01, .025, .05, .075, .10, .125, .15, .175, .20]
+MAX_NODES = 40000
+MAX_SINGLE_MATRIX_GIB = 12.0  # NOT total RAM requirement
 RANDOM_SEED = 12345
-PROBE_NAMES = ("TC_0", "TC_1", "TC_2", "TC_3")
-MIN_COMMON_SAMPLES = 3
-
-# Suggested screening tolerances, not established physical requirements.
-RMSE_TOLERANCE_C = 2.0
+EPSILON_SPACING_RATIO = 2.0
+SCALE_EPSILON_WITH_SPACING = True
+SCALE_GAIN_WITH_SPACING = True  # hypothesis: g*h^2 constant
+GAIN_REFERENCE_DENSITY = .10  # config gain interpreted at this density
+RMSE_TOLERANCE_C = 2.0  # applies to EACH TC
 PEAK_DIFFERENCE_TOLERANCE_C = 5.0
-
+COMPARISON_DT_S = .25
+MIN_COMMON_SAMPLES = 3
+REQUIRED_CONSECUTIVE_PASSES = 2
+EARLY_STOP = True
+PREFLIGHT_ONLY = False  # True: run only inexpensive graph screening
 PROJECT_DIR = Path(__file__).resolve().parents[2]
-OUTPUT_DIR = PROJECT_DIR / "Validation" / "Results" / "MeshConvergence"
+OUTPUT_DIR = PROJECT_DIR / 'Validation' / 'Results' / 'MeshConvergence'
 
 
-def epsilon_for_density(density):
-    if SCALE_EPSILON_WITH_SPACING:
-        return EPSILON_SPACING_RATIO * density ** (-1.0 / 3.0) * 1e-3
-    return float(GRAPH["epsilon"])
+def settings_for_density(density):
+    h_mm = density ** (-1/3)
+    h_m = h_mm * 1e-3
+    epsilon = EPSILON_SPACING_RATIO*h_m if SCALE_EPSILON_WITH_SPACING else float(GRAPH['epsilon'])
+    gain = float(GRAPH['gain'])
+    if SCALE_GAIN_WITH_SPACING:
+        gain *= (density / GAIN_REFERENCE_DENSITY)**(2/3)
+    return dict(density=density, characteristic_spacing_mm=h_mm,
+                epsilon_m=epsilon, gain=gain, eta=epsilon/h_m,
+                gamma=gain*h_m**2)
 
 
-def run_case(density):
-    return run_simulation(node_density = density, epsilon = epsilon_for_density(density), gain = float(GRAPH["gain"]), seed = RANDOM_SEED)
-
-#Interpolate each case on the shared reference time grid; never extrapolate
-def compare_to_reference(case, reference):
-    a_t, a_y = case["time"], case["temperature"]
-    b_t, b_y = reference["time"], reference["temperature"]
-    common = b_t[(b_t >= a_t[0]) & (b_t <= a_t[-1])]
-    if len(common) < MIN_COMMON_SAMPLES:
-        raise ValueError("Insufficient overlapping simulation timestamps")
-    row = {}
-    errors = []
-    for k, name in enumerate(PROBE_NAMES):
-        a = np.interp(common, a_t, a_y[:, k])
-        b = np.interp(common, b_t, b_y[:, k])
-        valid = np.isfinite(a) & np.isfinite(b)
-        if valid.sum() < MIN_COMMON_SAMPLES:
-            raise ValueError(f"Insufficient valid comparison samples for {name}")
-        difference = a[valid] - b[valid]
-        errors.extend(difference.tolist())
-        row[f"{name}_RMSE_C"] = float(np.sqrt(np.mean(difference**2)))
-        row[f"{name}_peak_difference_C"] = float(abs(np.max(a[valid]) - np.max(b[valid])))
-    row["RMSE_vs_finest_C"] = float(np.sqrt(np.mean(np.square(errors))))
-    row["max_peak_difference_C"] = max(row[f"{name}_peak_difference_C"] for name in PROBE_NAMES)
-    row["passes_tolerance"] = row["RMSE_vs_finest_C"] <= RMSE_TOLERANCE_C and row["max_peak_difference_C"] <= PEAK_DIFFERENCE_TOLERANCE_C
-    
-    return row
-
-def plot_error_vs_time(results):
+def preflight(settings):
+    """Build the same full graph as the runner, but never solve eigenvectors.
+    Supports the previously supplied runner's material factory and the newer
+    runner exposing SubstrateMaterial/WireMaterial. No material fallback.
     """
-    Compare each coarser node density against the finest
-    successfully simulated density over time.
-    """
-
-    reference = results[-1]
-    ref_time = reference["time"]
-    ref_temp = reference["temperature"]
-
-    fig, axes = plt.subplots(
-        2, 2, figsize=(12, 8), sharex=True
-    )
-
-    for case in results[:-1]:
-
-        case_time = case["time"]
-        case_temp = case["temperature"]
-
-        # Only compare overlapping timestamps
-        valid_time = (
-            (ref_time >= case_time[0])
-            & (ref_time <= case_time[-1])
-        )
-
-        common_time = ref_time[valid_time]
-
-        for k, ax in enumerate(axes.flat):
-
-            # Interpolate coarser simulation to reference times
-            interpolated = np.interp(
-                common_time,
-                case_time,
-                case_temp[:, k]
-            )
-
-            reference_values = ref_temp[valid_time, k]
-
-            # Signed temperature error
-            error = interpolated - reference_values
-
-            ax.plot(
-                common_time,
-                error,
-                label=(
-                    f"{case['density']:g} vs "
-                    f"{reference['density']:g} nodes/mm³"
-                )
-            )
-
-    for k, ax in enumerate(axes.flat):
-        ax.axhline(0, color="black", linestyle="--",
-                   linewidth=1)
-        ax.set_title(PROBE_NAMES[k])
-        ax.set_xlabel("Simulation time (s)")
-        ax.set_ylabel("Temperature difference (°C)")
-        ax.grid(alpha=0.3)
-        ax.legend()
-
-    fig.suptitle(
-        "Mesh Convergence: Temperature Error vs Time",
-        fontsize=14
-    )
-
-    fig.tight_layout()
-
-    fig.savefig(
-        OUTPUT_DIR / "temperature_error_vs_time.png",
-        dpi=180
-    )
-
-    plt.close(fig)
+    old_graph, old_rng = dict(GRAPH), np.random.get_state()
+    start = time.perf_counter()
+    row = dict(settings)
+    try:
+        GRAPH.update(node_density=settings['density'], epsilon=settings['epsilon_m'], gain=settings['gain'])
+        np.random.seed(RANDOM_SEED)
+        if hasattr(runner, '_material_class'):
+            substrate = runner._material_class(runner.SUBSTRATE_MATERIAL_CLASS)()
+            wire = runner._material_class(runner.WIRE_MATERIAL_CLASS)()
+        else:
+            substrate, wire = runner.SubstrateMaterial(), runner.WireMaterial()
+        geometry = runner.Geometry(BUILD['stl_file'], substrate_material=substrate, wire_material=wire)
+        geometry.build_blocks()
+        generator = runner.NodeGenerator(geometry)
+        generator.generate()
+        nodes = generator.nodes
+        n = len(nodes)
+        if n < 2:
+            raise ValueError('Fewer than two nodes')
+        row.update(n_nodes=n, matrix_GiB=8*n*n/1024**3)
+        xyz = np.asarray([node.position for node in nodes], dtype=float)
+        nn = cKDTree(xyz).query(xyz, k=2)[0][:,1]*1000
+        row.update(mean_nn_mm=float(nn.mean()), max_nn_mm=float(nn.max()),
+                   p95_nn_mm=float(np.percentile(nn,95)))
+        if n > MAX_NODES or row['matrix_GiB'] > MAX_SINGLE_MATRIX_GIB:
+            row.update(feasible=False, status='memory cap')
+            return row
+        graph = runner.ThermalGraph(nodes)
+        graph.build()
+        a = graph.A.tocsr(copy=True)
+        a.setdiag(0)
+        a.eliminate_zeros()
+        c, labels = connected_components(a, directed=False)
+        degree = np.diff(a.indptr)
+        row.update(n_components_full_graph=int(c), isolated_nodes=int((degree==0).sum()),
+                   largest_component_fraction=float(np.bincount(labels).max()/n),
+                   mean_neighbors=float(degree.mean()), min_neighbors=int(degree.min()),
+                   feasible=bool(c==1 and np.all(degree>0)))
+        row['status'] = 'feasible' if row['feasible'] else 'disconnected'
+        return row
+    finally:
+        row['preflight_seconds'] = time.perf_counter()-start
+        GRAPH.clear(); GRAPH.update(old_graph)
+        np.random.set_state(old_rng)
 
 
-def save_plots(results, summary):
-    fig, axes = plt.subplots(2, 2, figsize=(12, 8), sharex=True)
-    for k, ax in enumerate(axes.flat):
-        for case in results:
-            ax.plot(case["time"], case["temperature"][:, k],
-                    label=f'{case["density"]:g} nodes/mm³ ({case["n_nodes"]} nodes)')
-        ax.set_title(PROBE_NAMES[k])
-        ax.set_xlabel("Simulation time (s)")
-        ax.set_ylabel("Temperature (°C)")
-        ax.grid(alpha=0.3)
-    handles, labels = axes.flat[0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="lower center", ncol=2)
-    fig.tight_layout(rect=(0, 0.08, 1, 1))
-    fig.savefig(OUTPUT_DIR / "tc_histories_by_density.png", dpi=180)
-    plt.close(fig)
+def compare(coarse, fine):
+    a, b = np.asarray(coarse['time']), np.asarray(fine['time'])
+    x, y = np.asarray(coarse['temperature']), np.asarray(fine['temperature'])
+    for t, z in [(a,x),(b,y)]:
+        if z.shape != (len(t),len(PROBE_NAMES)) or not np.isfinite(z).all() or not np.isfinite(t).all() or np.any(np.diff(t)<=0):
+            raise ValueError('Invalid temperature history')
+    if not np.allclose([a[0],a[-1]],[b[0],b[-1]],rtol=0,atol=1e-6):
+        raise ValueError('Simulation time windows differ; check geometry/time settings')
+    lo, hi = max(a[0],b[0]), min(a[-1],b[-1])
+    t = np.linspace(lo,hi,max(2,int(np.ceil((hi-lo)/COMPARISON_DT_S))+1))
+    if len(t)<MIN_COMMON_SAMPLES: raise ValueError('Too few comparison samples')
+    u = np.column_stack([np.interp(t,a,x[:,k]) for k in range(len(PROBE_NAMES))])
+    v = np.column_stack([np.interp(t,b,y[:,k]) for k in range(len(PROBE_NAMES))])
+    error = u-v
+    rmse = np.sqrt(np.mean(error**2,axis=0))
+    peak = np.abs(x.max(axis=0)-y.max(axis=0))
+    row = dict(reference_density=fine['density'], common_samples=len(t),
+               RMSE_vs_next_C=float(np.sqrt(np.mean(error**2))),
+               max_TC_RMSE_C=float(rmse.max()), max_peak_difference_C=float(peak.max()),
+               pair_pass=bool(rmse.max()<=RMSE_TOLERANCE_C and peak.max()<=PEAK_DIFFERENCE_TOLERANCE_C))
+    for k,name in enumerate(PROBE_NAMES):
+        row[f'{name}_RMSE_C']=rmse[k]; row[f'{name}_peak_difference_C']=peak[k]
+    return row,t,error
 
-    fig, ax = plt.subplots(figsize=(8, 5))
-    ax.plot(summary["n_nodes"], summary["RMSE_vs_finest_C"], "o-")
-    ax.axhline(RMSE_TOLERANCE_C, ls="--", label="Suggested RMSE tolerance")
-    ax.set_xlabel("Actual total node count")
-    ax.set_ylabel("RMSE versus finest simulation (°C)")
-    ax.set_title("Node-density convergence (fixed graph settings unless configured)")
-    ax.grid(alpha=0.3)
-    ax.legend()
-    fig.tight_layout()
-    fig.savefig(OUTPUT_DIR / "convergence_rmse.png", dpi=180)
-    plt.close(fig)
 
-    fig, ax = plt.subplots(figsize=(8, 5))
-    ax.plot(summary["n_nodes"], summary["total_seconds"], "o-")
-    ax.set_xlabel("Actual total node count")
-    ax.set_ylabel("Total runtime (s)")
-    ax.set_title("Computational cost of refinement")
-    ax.grid(alpha=0.3)
-    fig.tight_layout()
-    fig.savefig(OUTPUT_DIR / "runtime_vs_nodes.png", dpi=180)
-    plt.close(fig)
+def save_fig(fig,name):
+    fig.tight_layout(); fig.savefig(OUTPUT_DIR/name,dpi=180); plt.close(fig)
+
+
+def line_plot(table,x,ys,name,ylabel,threshold=None):
+    fig,ax=plt.subplots(figsize=(9,5))
+    for y in ys:
+        if y in table and table[y].notna().any(): ax.plot(table[x],table[y], 'o-',label=y)
+    if threshold is not None: ax.axhline(threshold,ls='--',label='Tolerance')
+    ax.set(xlabel=x,ylabel=ylabel); ax.grid(alpha=.3)
+    if ax.get_legend_handles_labels()[0]: ax.legend()
+    save_fig(fig,name)
+
+
+def plots(feas, results, summary, pairs):
+    for ys,name,label in [(['n_components_full_graph','isolated_nodes'],'connectivity_vs_density.png','Count'),(['largest_component_fraction'],'largest_component_vs_density.png','Fraction'),(['mean_neighbors','min_neighbors'],'neighbors_vs_density.png','Neighbors'),(['characteristic_spacing_mm','mean_nn_mm','max_nn_mm','p95_nn_mm'],'spacing_vs_density.png','Spacing (mm)'),(['matrix_GiB'],'memory_vs_nodes.png','One dense matrix (GiB)')]:
+        x='n_nodes' if name.startswith('memory') else 'density'
+        if x in feas: line_plot(feas,x,ys,name,label)
+    if not results: return
+    line_plot(summary,'n_nodes',['total_seconds','graph_seconds'],'runtime_vs_nodes.png','Wall time (s)')
+    line_plot(summary,'n_nodes',[f'{p}_RMSE_C' for p in PROBE_NAMES]+['RMSE_vs_next_C'],'convergence_rmse.png','RMSE vs next density (°C)',RMSE_TOLERANCE_C)
+    for mode,name in [('history','tc_histories_by_density.png'),('error','temperature_error_vs_time.png')]:
+        fig,axes=plt.subplots(2,2,figsize=(12,8),sharex=True)
+        for k,ax in enumerate(axes.flat):
+            if mode=='history':
+                for r in results: ax.plot(r['time'],r['temperature'][:,k],label=f"{r['density']:g}")
+            else:
+                for label,t,e in pairs: ax.plot(t,e[:,k],label=label)
+                ax.axhline(0,color='black',ls='--',lw=1)
+            ax.set(title=PROBE_NAMES[k],xlabel='Simulation time (s)',ylabel='Temperature (°C)' if mode=='history' else 'Coarse − fine (°C)'); ax.grid(alpha=.3)
+            if ax.get_legend_handles_labels()[0]: ax.legend(fontsize=8)
+        save_fig(fig,name)
+    if pairs:
+        fig,ax=plt.subplots(figsize=(9,5))
+        for label,t,e in pairs: ax.plot(t,np.sqrt(np.mean(e**2,axis=1)),label=label)
+        ax.set(xlabel='Simulation time (s)',ylabel='Instantaneous RMSE across TCs (°C)'); ax.legend(); ax.grid(alpha=.3)
+        save_fig(fig,'rmse_vs_time.png')
 
 
 def main():
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    if len(NODE_DENSITIES) < 2 or any(d <= 0 for d in NODE_DENSITIES):
-        raise ValueError("Provide at least two positive NODE_DENSITIES")
-    print("Steel material classes are configured in simulation_runner.py")
-    print("IMPORTANT: Verify config.MATERIAL is also set to steel.")
-    results, status_rows = [], []
-    for density in sorted(set(map(float, NODE_DENSITIES))):
-        print(f"\n--- Node density {density:g} nodes/mm³ ---", flush=True)
-        try:
-            case = run_case(density)
-            results.append(case)
-            pd.DataFrame({"time_s": case["time"], **{
-                name: case["temperature"][:, k] for k, name in enumerate(PROBE_NAMES)
-            }}).to_csv(OUTPUT_DIR / f"tc_history_density_{density:g}.csv", index=False)
-            status_rows.append({"node_density": density, "status": "ok"})
+    OUTPUT_DIR.mkdir(parents=True,exist_ok=True)
+    # Prevent stale successful selection from being reused after a failed study.
+    for name in ['selected_density.csv','mesh_convergence_summary.csv']:
+        (OUTPUT_DIR/name).unlink(missing_ok=True)
+    densities=sorted(set(map(float,NODE_DENSITIES)))
+    if len(densities)<REQUIRED_CONSECUTIVE_PASSES+1 or min(densities)<=0: raise ValueError('Insufficient positive densities for confirmation')
+    print('STL:',BUILD['stl_file']); print('Verify geometry and steel properties before interpreting results.')
+    feas=[]; results=[]; rows=[]; pairs=[]; status=[]; selected=None; streak=0; previous=None
+    for d in densities:
+        s=settings_for_density(d)
+        print('\nPreflight:',s,flush=True)
+        try: f=preflight(s)
         except Exception as exc:
-            traceback.print_exc(limit=3)
-            status_rows.append({"node_density": density, "status": f"failed: {exc}"})
-        pd.DataFrame(status_rows).to_csv(OUTPUT_DIR / "case_status.csv", index=False)
-    if len(results) < 2:
-        raise RuntimeError("At least two successful simulations are required for convergence")
-    reference = results[-1]
-    summary_rows = []
-    for case in results:
-        row = {k: v for k, v in case.items() if k not in ("time", "temperature")}
-        row.update(compare_to_reference(case, reference))
-        row["reference_density"] = reference["density"]
-        summary_rows.append(row)
-    summary = pd.DataFrame(summary_rows)
-    summary.to_csv(OUTPUT_DIR / "mesh_convergence_summary.csv", index=False)
-    save_plots(results, summary)
-    plot_error_vs_time(results)
-    # Finest reference always has zero self-error; it is not proof of convergence.
-    candidates = summary.iloc[:-1]
-
-    acceptable = candidates.loc[candidates["passes_tolerance"]]
-
-    print("\nCONVERGENCE SUMMARY\n")
-    print(summary.to_string(index=False))
-
-    if acceptable.empty:
-        print("\nNo tested coarser resolution met the convergence tolerances.")
-        print("Graph calibration will NOT start.")
-        print("Consider testing additional node densities.")
-        return
-
-    # Select lowest-density acceptable candidate
-    choice = acceptable.sort_values("density").iloc[0]
-    selected_density = float(choice["density"])
-
-    print("\n" + "=" * 60)
-    print("MESH CONVERGENCE COMPLETE")
-    print(f"Selected node density: {selected_density:.6f} nodes/mm³")
-    print(f"Actual nodes: {int(choice['n_nodes'])}")
-    print(f"RMSE vs finest: {choice['RMSE_vs_finest_C']:.4f} °C")
-    print("Starting graph calibration...")
-    print("=" * 60)
-
-    # Save selected density for calibrate_graph.py
-    selected_file = OUTPUT_DIR / "selected_density.csv"
-
-    pd.DataFrame([{
-        "node_density": selected_density,
-        "n_nodes": int(choice["n_nodes"]),
-        "RMSE_vs_finest_C": float(choice["RMSE_vs_finest_C"]),
-        "reference_density": float(choice["reference_density"]),
-    }]).to_csv(selected_file, index=False)
-
-    print(f"Selected density saved to: {selected_file}")
-
-    # Automatically launch calibration
-    calibration_script = Path(__file__).resolve().parent / "calibrate_graph.py"
-
-    if not calibration_script.exists():
-        raise FileNotFoundError(
-            f"Calibration script not found: {calibration_script}"
-        )
-
-    subprocess.run(
-        [sys.executable, str(calibration_script)],
-        check=True,
-        cwd=calibration_script.parent
-    )
+            traceback.print_exc(); f=dict(s,feasible=False,status=f'preflight failed: {exc}')
+        feas.append(f); pd.DataFrame(feas).to_csv(OUTPUT_DIR/'feasibility_summary.csv',index=False)
+    for f in feas:
+        d=f['density']
+        if PREFLIGHT_ONLY or not f['feasible'] or (selected is not None and EARLY_STOP):
+            status.append(dict(node_density=d,status='preflight only' if PREFLIGHT_ONLY else f['status'] if not f['feasible'] else 'early stop'))
+            if not f['feasible']: previous=None; streak=0
+            continue
+        try:
+            r=runner.run_simulation(node_density=d,epsilon=f['epsilon_m'],gain=f['gain'],seed=RANDOM_SEED)
+            if r['n_nodes']!=f['n_nodes'] or r['n_components_full_graph']!=1 or r['isolated_nodes']!=0:
+                raise ValueError('Runner graph differs from feasible preflight')
+            row={**f,**{k:v for k,v in r.items() if k not in ('time','temperature')},'passes_tolerance':False,'pair_pass':False}
+            pd.DataFrame({'time_s':r['time'],**{p:r['temperature'][:,k] for k,p in enumerate(PROBE_NAMES)}}).to_csv(OUTPUT_DIR/f'tc_history_density_{d:g}.csv',index=False)
+            results.append(r); rows.append(row)
+            if previous is not None:
+                prior,prior_row=previous
+                metrics,t,e=compare(prior,r); prior_row.update(metrics)
+                label=f"{prior['density']:g} vs {d:g}"
+                pairs.append((label,t,e))
+                pd.DataFrame({'time_s':t,**{p:e[:,k] for k,p in enumerate(PROBE_NAMES)}}).to_csv(OUTPUT_DIR/f"error_{prior['density']:g}_vs_{d:g}.csv",index=False)
+                streak=streak+1 if metrics['pair_pass'] else 0
+                if streak>=REQUIRED_CONSECUTIVE_PASSES:
+                    candidate=rows[-REQUIRED_CONSECUTIVE_PASSES-1]
+                    candidate['passes_tolerance']=True
+                    if selected is None: selected=candidate
+            previous=(r,row)
+            status.append(dict(node_density=d,status='ok'))
+        except Exception as exc:
+            traceback.print_exc(); previous=None; streak=0
+            status.append(dict(node_density=d,status=f'failed: {exc}'))
+        pd.DataFrame(rows).to_csv(OUTPUT_DIR/'mesh_convergence_summary.csv',index=False)
+        pd.DataFrame(status).to_csv(OUTPUT_DIR/'case_status.csv',index=False)
+    pd.DataFrame(status).to_csv(OUTPUT_DIR/'case_status.csv',index=False)
+    summary=pd.DataFrame(rows)
+    if rows: summary.to_csv(OUTPUT_DIR/'mesh_convergence_summary.csv',index=False)
+    plots(pd.DataFrame(feas),results,summary,pairs)
+    if selected is None:
+        print('Convergence not established. Calibration must not start.'); return
+    pd.DataFrame([{**selected,'node_density':selected['density']}]).to_csv(OUTPUT_DIR/'selected_density.csv',index=False)
+    print('Selected density:',selected['density'],'nodes/mm³')
+    print('Calibration is separate. Recheck convergence after calibration.')
 
 
-if __name__ == "__main__":
-    log_dir = OUTPUT_DIR / "Logs"
-    log_dir.mkdir(parents=True, exist_ok=True)
-
-    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-    log_file = log_dir / f"simulation_{timestamp}.txt"
-
+if __name__=='__main__':
+    log_dir=OUTPUT_DIR/'Logs'; log_dir.mkdir(parents=True,exist_ok=True)
+    log=log_dir/f"simulation_{datetime.now():%Y%m%d_%H%M%S}.txt"
     class Tee:
-        def __init__(self, *streams):
-            self.streams = streams
-
-        def write(self, message):
-            for stream in self.streams:
-                stream.write(message)
-                stream.flush()
-
+        def __init__(self,*streams): self.streams=streams
+        def write(self,message):
+            for stream in self.streams: stream.write(message); stream.flush()
+            return len(message)
         def flush(self):
-            for stream in self.streams:
-                stream.flush()
-
-    with open(log_file, "w", encoding="utf-8") as f:
-        with redirect_stdout(Tee(sys.stdout, f)):
-            with redirect_stderr(Tee(sys.stderr, f)):
-                main()
-
-    print(f"\nSimulation log saved to: {log_file}")
+            for stream in self.streams: stream.flush()
+    with log.open('w',encoding='utf-8') as f:
+        with redirect_stdout(Tee(sys.stdout,f)),redirect_stderr(Tee(sys.stderr,f)): main()
+    print('Log:',log)

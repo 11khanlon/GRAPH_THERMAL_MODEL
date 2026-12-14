@@ -8,8 +8,6 @@ PYTHON_DIR = BASE_DIR.parent.parent
 sys.path.insert(0, str(PYTHON_DIR))
 from GraphCode.config import BUILD, MATERIAL, WAAM, IMAGE_PROCESSING
 
-
-
 thermal_metadata = {
     "material_directory": MATERIAL["material_directory"], 
     "PRE_BUFFER_S": IMAGE_PROCESSING["PRE_BUFFER_S"],  # seconds
@@ -18,8 +16,5 @@ thermal_metadata = {
     "BEAD_LENGTH_M": BUILD["bead_length"],
     "x_start": BUILD["x_start"]
 }
-
-
-
 
 print("Thermal metadata:", thermal_metadata)

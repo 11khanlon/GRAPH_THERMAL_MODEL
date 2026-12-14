@@ -14,7 +14,7 @@ MATERIAL = {
     "name": "SteelA36",
     "material_directory": "A36Steel_Info",
     "density": 7.85e3,                  # rho, kg/m^3
-    "ambient_temperature": 25,    #  ambient temperature,C
+    "ambient_temperature": 22,    #  ambient temperature,C
     "liquidus_temperature": 1500      # liquidus temperature, C
 }
 
@@ -26,6 +26,7 @@ IMAGE_PROCESSING = {
 }
 
 #--------- WAAM PARAMETERS ---------------
+#need to change for ros experiment
 WAAM = {
         
     #ARC Heat input 
@@ -66,7 +67,6 @@ LASER = {
     "head_height": 3.0e-3,         # m, visual geometry
     "head_top_radius": 1.0e-3,     # m
     "head_tip_radius": 0.8e-3,     # m
-
     "beam_radius": 0.25e-3         # m
 }
 
@@ -85,7 +85,7 @@ BUILD = {
     "substrate_blocks_y": 1,
     "substrate_blocks_z": 1, 
 
-    "blocks_per_layer": 10,   #simulation blocks. 10 blocks per layer
+    "blocks_per_layer": 15,   #simulation blocks. 20 blocks per layer
     
     "bead_length": 152.4/1000,  #m
     "x_start": 25.525/1000   #m
@@ -108,10 +108,9 @@ BLOCK = {
 #------- GRAPH PARAMETERS --------
 
 GRAPH = {
-
     "seed": 42,
     "epsilon": 3e-3,  # neighborhood radius ε, m
-    "gain": 1E7,     # gain factor g, m^-2
+    "gain": 1E8,     # gain factor g, m^-2
     "node_density": 0.01 # node density, nodes/mm^3
 }
 
@@ -122,7 +121,6 @@ SENSORS = {
     #Thermocouple1
     "TC_0": {
         "x": 155.4e-3,
-        "x": 162.306e-3,
         "y": 8.382e-3,
         "z": 0,
         "region": "substrate"
@@ -130,8 +128,6 @@ SENSORS = {
 
     "TC_1": {
             "x": 155.4e-3,
-            "y": 67.818e-3,
-            "x": 162.306e-3,
             "y": 67.818e-3,
             "z": 0,
             "region": "substrate"

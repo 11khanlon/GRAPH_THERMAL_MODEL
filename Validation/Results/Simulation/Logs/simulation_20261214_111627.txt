@@ -1,0 +1,1273 @@
+Loading STL...
+STL loaded in 0.10 seconds. Success!
+Substrate Nodes : 1966
+Deposition Nodes: 20
+Total Nodes     : 1986
+
+Node Validation
+Substrate Nodes : 1966
+Deposition Nodes: 20
+Total Nodes     : 1986
+
+
+Active Nodes    : 1966
+Inactive Nodes  : 20
+
+Minimum Nodes per Block : 1
+Maximum Nodes per Block : 1966
+Average Nodes per Block : 94.57
+
+Requested Density : 0.010 nodes/mm³
+Average Density   : 0.012 nodes/mm³
+
+Minimum Density : 0.010
+Maximum Density : 0.013
+Average Density : 0.012
+
+------ SURFACE NODE STATISTICS ------
+Total nodes: 1986
+Surface nodes: 0
+Surface fraction : 0.00%
+    top: 0
+ bottom: 0
+   left: 0
+  right: 0
+  front: 0
+   back: 0
+-------------------------------------
+
+------ PROBE LOCATION: TC_0 ------
+Position [mm]: [155.4     8.382  12.7  ]
+Region: substrate
+Inside substrate: True
+Within wall XY footprint: False
+Depth below substrate top [mm]: 0.0
+----------------------------------
+
+------ PROBE: TC_0 ------
+Target position [mm]: [155.4     8.382  12.7  ]
+Region: substrate
+Node ID: None
+Sampling mode: passive interpolation
+Graph modified by probe: False
+--------------------------------
+
+------ PROBE LOCATION: TC_1 ------
+Position [mm]: [155.4    67.818  12.7  ]
+Region: substrate
+Inside substrate: True
+Within wall XY footprint: False
+Depth below substrate top [mm]: 0.0
+----------------------------------
+
+------ PROBE: TC_1 ------
+Target position [mm]: [155.4    67.818  12.7  ]
+Region: substrate
+Node ID: None
+Sampling mode: passive interpolation
+Graph modified by probe: False
+--------------------------------
+
+------ PROBE LOCATION: TC_2 ------
+Position [mm]: [29.5    8.382 12.7  ]
+Region: substrate
+Inside substrate: True
+Within wall XY footprint: False
+Depth below substrate top [mm]: 0.0
+----------------------------------
+
+------ PROBE: TC_2 ------
+Target position [mm]: [29.5    8.382 12.7  ]
+Region: substrate
+Node ID: None
+Sampling mode: passive interpolation
+Graph modified by probe: False
+--------------------------------
+
+------ PROBE LOCATION: TC_3 ------
+Position [mm]: [29.5   67.818 12.7  ]
+Region: substrate
+Inside substrate: True
+Within wall XY footprint: False
+Depth below substrate top [mm]: 0.0
+----------------------------------
+
+------ PROBE: TC_3 ------
+Target position [mm]: [29.5   67.818 12.7  ]
+Region: substrate
+Node ID: None
+Sampling mode: passive interpolation
+Graph modified by probe: False
+--------------------------------
+
+------ PROBE LOCATION: meltpool_probe ------
+Position [mm]: [105.40999985  38.10000012  13.9505    ]
+Region: deposition
+Inside substrate: False
+Within wall XY footprint: True
+Depth below substrate top [mm]: -1.2505
+----------------------------------
+
+------ PROBE: meltpool_probe ------
+Target position [mm]: [105.40999985  38.10000012  13.9505    ]
+Region: deposition
+Layer restriction: 0
+Node ID: None
+Sampling mode: passive interpolation
+Graph modified by probe: False
+--------------------------------
+Neighborhood radius = 0.003
+Gaussian sigma = 0.002340355843986951
+
+ Graph assembly time: 0.03 s 
+Adjacency matrix complete.
+
+Degree matrix verification: 
+[0.96720034 0.         0.67623054 0.         0.         0.69538596
+ 1.5102297  0.27738987 0.36711639 1.17417471]
+Computing eigenvectors...
+This could take a while.
+
+Check eigensystem assembly time: 
+Eigen solve: 10.06 s
+
+Eigen decomposition complete.
+
+----------- Graph Summary -----------
+Nodes: 1986
+Edges: 988
+
+Neighbor information:
+Average neighbors: 0.99
+Minimum neighbors : 0
+Maximum neighbors : 6
+Average neighbors : 0.9949647532729103
+Median neighbors  : 1.0
+
+ Verify substrate is connected to deposition connections:
+
+Substrate-Deposition edges: 1
+
+ Check connected components
+Connected components: 1154
+
+ Check Symmetry:
+Symmetric: True
+
+ Laplacian verification:
+Maximum row sum: 4.440892098500626e-16
+
+Smallest eigenvalues
+[-1.01930407e-15 -8.91459816e-16 -8.82992852e-16 -8.35927246e-16
+ -8.13986196e-16 -7.58476540e-16 -7.30091160e-16 -6.36278089e-16
+ -6.34536536e-16 -5.98210636e-16]
+Largest eigenvalue
+3.467037625157027
+
+Isolated nodes: 763
+Minimum weight: 0.1934294191102418
+Maximum weight: 0.9761995067451674
+-------------------------------------
+
+------ ARC SOURCE MATERIAL PROPERTIES ------
+Reference temperature: 22.00 °C
+Thermal conductivity:  52.4956 W/m-K
+Specific heat:         501.58 J/kg-K
+Thermal diffusivity:   1.333258e-05 m²/s
+Effective arc power:   1609.92 W
+initial | TC_0 | T=22.00 ° 
+initial | TC_1 | T=22.00 ° 
+initial | TC_2 | T=22.00 ° 
+initial | TC_3 | T=22.00 ° 
+initial | meltpool_probe | T=nan ° 
+----------------------------
+Beginning deposition
+
+Simulation start: 2026-12-14 11:16:37
+----------------------------
+
+------ PROCESS DISCRETIZATION ------
+Deposition length : 152.400 mm
+Blocks per layer  : 20
+Block length: 7.620 mm
+Travel speed: 12.700 mm/s
+Time per block: 0.6000 s
+Layer 1
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 347.58 °C | Node 1897 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.0214509  0.04072272 0.01086619]
+Current block heat-source ΔT: min=265.83, max=265.83 °C
+after_heatsource | TC_0 | T=22.00 ° 
+after_heatsource | TC_1 | T=22.00 ° 
+after_heatsource | TC_2 | T=22.00 ° 
+after_heatsource | TC_3 | T=22.00 ° 
+after_heatsource | meltpool_probe | T=287.83 ° 
+after_conduction | TC_0 | T=22.00 ° 
+after_conduction | TC_1 | T=22.00 ° 
+after_conduction | TC_2 | T=22.00 ° 
+after_conduction | TC_3 | T=22.00 ° 
+after_conduction | meltpool_probe | T=287.83 ° 
+after_convection | TC_0 | T=22.00 ° 
+after_convection | TC_1 | T=22.00 ° 
+after_convection | TC_2 | T=22.00 ° 
+after_convection | TC_3 | T=22.00 ° 
+after_convection | meltpool_probe | T=287.83 ° 
+Hottest inactive node: 1967 | T=22.00 °C | Layer=0 | Position=[0.03891755 0.03784366 0.01484735]
+
+--- Block Complete | Block 1, Layer 0 | t=0.600 s ---
+Active: 1967 | Inactive: 19
+Global Tmin/Tmax: 22.00 / 369.58 °C
+Active Tmax: 369.58 °C | Substrate Tmax: 369.58 °C | Deposit Tmax: 287.83 °C
+Current block Tmin/Mean/Tmax: 287.83 / 287.83 / 287.83 °C
+Hottest node: 1897 (substrate), layer=-1, T=369.58 °C
+Inactive Tmax: 22.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 1, layer=0 , time=0.60 s, Tmax=369.58 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 1683.46 °C | Node 269 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.03514221 0.0386557  0.01259554]
+Current block heat-source ΔT: min=265.83, max=265.83 °C
+after_heatsource | TC_0 | T=22.00 ° 
+after_heatsource | TC_1 | T=22.00 ° 
+after_heatsource | TC_2 | T=22.00 ° 
+after_heatsource | TC_3 | T=22.00 ° 
+after_heatsource | meltpool_probe | T=661.64 ° 
+after_conduction | TC_0 | T=22.00 ° 
+after_conduction | TC_1 | T=22.00 ° 
+after_conduction | TC_2 | T=22.00 ° 
+after_conduction | TC_3 | T=22.00 ° 
+after_conduction | meltpool_probe | T=661.64 ° 
+after_convection | TC_0 | T=22.00 ° 
+after_convection | TC_1 | T=22.00 ° 
+after_convection | TC_2 | T=22.00 ° 
+after_convection | TC_3 | T=22.00 ° 
+after_convection | meltpool_probe | T=661.64 ° 
+Hottest inactive node: 1968 | T=22.00 °C | Layer=0 | Position=[0.04653755 0.03784366 0.01484735]
+
+--- Block Complete | Block 2, Layer 0 | t=1.200 s ---
+Active: 1968 | Inactive: 18
+Global Tmin/Tmax: 22.00 / 1705.46 °C
+Active Tmax: 1705.46 °C | Substrate Tmax: 1705.46 °C | Deposit Tmax: 1126.03 °C
+Current block Tmin/Mean/Tmax: 287.83 / 287.83 / 287.83 °C
+Hottest node: 269 (substrate), layer=-1, T=1705.46 °C
+Inactive Tmax: 22.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 2, layer=0 , time=1.20 s, Tmax=1705.46 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 838.20 °C | Node 1967 [DEPOSITED MATERIAL] | Block 2 | Layer 0 | Position [0.03891755 0.03784366 0.01484735]
+Current block heat-source ΔT: min=265.83, max=265.83 °C
+after_heatsource | TC_0 | T=22.00 ° 
+after_heatsource | TC_1 | T=22.00 ° 
+after_heatsource | TC_2 | T=22.00 ° 
+after_heatsource | TC_3 | T=22.00 ° 
+after_heatsource | meltpool_probe | T=874.17 ° 
+after_conduction | TC_0 | T=22.00 ° 
+after_conduction | TC_1 | T=22.00 ° 
+after_conduction | TC_2 | T=22.00 ° 
+after_conduction | TC_3 | T=22.00 ° 
+after_conduction | meltpool_probe | T=848.82 ° 
+after_convection | TC_0 | T=22.00 ° 
+after_convection | TC_1 | T=22.00 ° 
+after_convection | TC_2 | T=22.00 ° 
+after_convection | TC_3 | T=22.00 ° 
+after_convection | meltpool_probe | T=848.82 ° 
+Hottest inactive node: 1969 | T=22.00 °C | Layer=0 | Position=[0.05415755 0.03784366 0.01484735]
+
+--- Block Complete | Block 3, Layer 0 | t=1.800 s ---
+Active: 1969 | Inactive: 17
+Global Tmin/Tmax: 22.00 / 2195.98 °C
+Active Tmax: 2195.98 °C | Substrate Tmax: 2195.98 °C | Deposit Tmax: 1490.42 °C
+Current block Tmin/Mean/Tmax: 226.60 / 226.60 / 226.60 °C
+Hottest node: 269 (substrate), layer=-1, T=2195.98 °C
+Inactive Tmax: 22.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 3, layer=0 , time=1.80 s, Tmax=2195.98 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 956.81 °C | Node 896 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.05184133 0.03894915 0.01204781]
+Current block heat-source ΔT: min=265.83, max=265.83 °C
+after_heatsource | TC_0 | T=22.00 ° 
+after_heatsource | TC_1 | T=22.00 ° 
+after_heatsource | TC_2 | T=22.00 ° 
+after_heatsource | TC_3 | T=22.00 ° 
+after_heatsource | meltpool_probe | T=990.85 ° 
+after_conduction | TC_0 | T=22.00 ° 
+after_conduction | TC_1 | T=22.00 ° 
+after_conduction | TC_2 | T=22.00 ° 
+after_conduction | TC_3 | T=22.00 ° 
+after_conduction | meltpool_probe | T=899.09 ° 
+after_convection | TC_0 | T=22.00 ° 
+after_convection | TC_1 | T=22.00 ° 
+after_convection | TC_2 | T=22.00 ° 
+after_convection | TC_3 | T=22.00 ° 
+after_convection | meltpool_probe | T=899.09 ° 
+Hottest inactive node: 1970 | T=22.00 °C | Layer=0 | Position=[0.06177755 0.03784366 0.01484735]
+
+--- Block Complete | Block 4, Layer 0 | t=2.400 s ---
+Active: 1970 | Inactive: 16
+Global Tmin/Tmax: 22.00 / 2474.73 °C
+Active Tmax: 2474.73 °C | Substrate Tmax: 2474.73 °C | Deposit Tmax: 1722.83 °C
+Current block Tmin/Mean/Tmax: 287.83 / 287.83 / 287.83 °C
+Hottest node: 269 (substrate), layer=-1, T=2474.73 °C
+Inactive Tmax: 22.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 4, layer=0 , time=2.40 s, Tmax=2474.73 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 838.20 °C | Node 1969 [DEPOSITED MATERIAL] | Block 4 | Layer 0 | Position [0.05415755 0.03784366 0.01484735]
+Current block heat-source ΔT: min=265.83, max=265.83 °C
+after_heatsource | TC_0 | T=22.00 ° 
+after_heatsource | TC_1 | T=22.00 ° 
+after_heatsource | TC_2 | T=22.00 ° 
+after_heatsource | TC_3 | T=22.00 ° 
+after_heatsource | meltpool_probe | T=1015.66 ° 
+after_conduction | TC_0 | T=22.00 ° 
+after_conduction | TC_1 | T=22.00 ° 
+after_conduction | TC_2 | T=22.00 ° 
+after_conduction | TC_3 | T=22.00 ° 
+after_conduction | meltpool_probe | T=999.90 ° 
+after_convection | TC_0 | T=22.00 ° 
+after_convection | TC_1 | T=22.00 ° 
+after_convection | TC_2 | T=22.00 ° 
+after_convection | TC_3 | T=22.00 ° 
+after_convection | meltpool_probe | T=999.90 ° 
+Hottest inactive node: 1971 | T=22.00 °C | Layer=0 | Position=[0.06939755 0.03784366 0.01484735]
+
+--- Block Complete | Block 5, Layer 0 | t=3.000 s ---
+Active: 1971 | Inactive: 15
+Global Tmin/Tmax: 22.00 / 2669.12 °C
+Active Tmax: 2669.12 °C | Substrate Tmax: 2669.12 °C | Deposit Tmax: 1893.39 °C
+Current block Tmin/Mean/Tmax: 287.83 / 287.83 / 287.83 °C
+Hottest node: 269 (substrate), layer=-1, T=2669.12 °C
+Inactive Tmax: 22.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 5, layer=0 , time=3.00 s, Tmax=2669.12 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 838.20 °C | Node 1970 [DEPOSITED MATERIAL] | Block 5 | Layer 0 | Position [0.06177755 0.03784366 0.01484735]
+Current block heat-source ΔT: min=265.83, max=265.83 °C
+after_heatsource | TC_0 | T=22.00 ° 
+after_heatsource | TC_1 | T=22.00 ° 
+after_heatsource | TC_2 | T=22.00 ° 
+after_heatsource | TC_3 | T=22.00 ° 
+after_heatsource | meltpool_probe | T=1067.41 ° 
+after_conduction | TC_0 | T=22.00 ° 
+after_conduction | TC_1 | T=22.00 ° 
+after_conduction | TC_2 | T=22.00 ° 
+after_conduction | TC_3 | T=22.00 ° 
+after_conduction | meltpool_probe | T=1062.63 ° 
+after_convection | TC_0 | T=22.00 ° 
+after_convection | TC_1 | T=22.00 ° 
+after_convection | TC_2 | T=22.00 ° 
+after_convection | TC_3 | T=22.00 ° 
+after_convection | meltpool_probe | T=1062.63 ° 
+Hottest inactive node: 1972 | T=22.00 °C | Layer=0 | Position=[0.07701755 0.03784366 0.01484735]
+
+--- Block Complete | Block 6, Layer 0 | t=3.600 s ---
+Active: 1972 | Inactive: 14
+Global Tmin/Tmax: 22.00 / 2818.31 °C
+Active Tmax: 2818.31 °C | Substrate Tmax: 2818.31 °C | Deposit Tmax: 2028.10 °C
+Current block Tmin/Mean/Tmax: 287.83 / 287.83 / 287.83 °C
+Hottest node: 269 (substrate), layer=-1, T=2818.31 °C
+Inactive Tmax: 22.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 6, layer=0 , time=3.60 s, Tmax=2818.31 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 838.20 °C | Node 1971 [DEPOSITED MATERIAL] | Block 6 | Layer 0 | Position [0.06939755 0.03784366 0.01484735]
+Current block heat-source ΔT: min=265.83, max=265.83 °C
+after_heatsource | TC_0 | T=22.00 ° 
+after_heatsource | TC_1 | T=22.00 ° 
+after_heatsource | TC_2 | T=22.00 ° 
+after_heatsource | TC_3 | T=22.00 ° 
+after_heatsource | meltpool_probe | T=1080.75 ° 
+after_conduction | TC_0 | T=22.00 ° 
+after_conduction | TC_1 | T=22.00 ° 
+after_conduction | TC_2 | T=22.00 ° 
+after_conduction | TC_3 | T=22.00 ° 
+after_conduction | meltpool_probe | T=1078.98 ° 
+after_convection | TC_0 | T=22.00 ° 
+after_convection | TC_1 | T=22.00 ° 
+after_convection | TC_2 | T=22.00 ° 
+after_convection | TC_3 | T=22.00 ° 
+after_convection | meltpool_probe | T=1078.98 ° 
+Hottest inactive node: 1973 | T=22.00 °C | Layer=0 | Position=[0.08463755 0.03784366 0.01484735]
+
+--- Block Complete | Block 7, Layer 0 | t=4.200 s ---
+Active: 1973 | Inactive: 13
+Global Tmin/Tmax: 22.00 / 2939.34 °C
+Active Tmax: 2939.34 °C | Substrate Tmax: 2939.34 °C | Deposit Tmax: 2139.41 °C
+Current block Tmin/Mean/Tmax: 287.83 / 287.83 / 287.83 °C
+Hottest node: 269 (substrate), layer=-1, T=2939.34 °C
+Inactive Tmax: 22.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 7, layer=0 , time=4.20 s, Tmax=2939.34 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 838.20 °C | Node 1972 [DEPOSITED MATERIAL] | Block 7 | Layer 0 | Position [0.07701755 0.03784366 0.01484735]
+Current block heat-source ΔT: min=265.83, max=265.83 °C
+after_heatsource | TC_0 | T=22.00 ° 
+after_heatsource | TC_1 | T=22.00 ° 
+after_heatsource | TC_2 | T=22.00 ° 
+after_heatsource | TC_3 | T=22.00 ° 
+after_heatsource | meltpool_probe | T=1038.11 ° 
+after_conduction | TC_0 | T=22.00 ° 
+after_conduction | TC_1 | T=22.00 ° 
+after_conduction | TC_2 | T=22.00 ° 
+after_conduction | TC_3 | T=22.00 ° 
+after_conduction | meltpool_probe | T=1037.41 ° 
+after_convection | TC_0 | T=22.00 ° 
+after_convection | TC_1 | T=22.00 ° 
+after_convection | TC_2 | T=22.00 ° 
+after_convection | TC_3 | T=22.00 ° 
+after_convection | meltpool_probe | T=1037.41 ° 
+Hottest inactive node: 1974 | T=22.00 °C | Layer=0 | Position=[0.09225755 0.03784366 0.01484735]
+
+--- Block Complete | Block 8, Layer 0 | t=4.800 s ---
+Active: 1974 | Inactive: 12
+Global Tmin/Tmax: 22.00 / 3041.14 °C
+Active Tmax: 3041.14 °C | Substrate Tmax: 3041.14 °C | Deposit Tmax: 2234.25 °C
+Current block Tmin/Mean/Tmax: 287.83 / 287.83 / 287.83 °C
+Hottest node: 269 (substrate), layer=-1, T=3041.14 °C
+Inactive Tmax: 22.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 8, layer=0 , time=4.80 s, Tmax=3041.14 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 1006.67 °C | Node 236 [SUBSTRATE] | Block 0 | Layer -1 | Position [0.08908009 0.03629081 0.01263271]
+Current block heat-source ΔT: min=265.83, max=265.83 °C
+after_heatsource | TC_0 | T=22.00 ° 
+after_heatsource | TC_1 | T=22.00 ° 
+after_heatsource | TC_2 | T=22.00 ° 
+after_heatsource | TC_3 | T=22.00 ° 
+after_heatsource | meltpool_probe | T=883.80 ° 
+after_conduction | TC_0 | T=22.00 ° 
+after_conduction | TC_1 | T=22.00 ° 
+after_conduction | TC_2 | T=22.00 ° 
+after_conduction | TC_3 | T=22.00 ° 
+after_conduction | meltpool_probe | T=883.55 ° 
+after_convection | TC_0 | T=22.00 ° 
+after_convection | TC_1 | T=22.00 ° 
+after_convection | TC_2 | T=22.00 ° 
+after_convection | TC_3 | T=22.00 ° 
+after_convection | meltpool_probe | T=883.55 ° 
+Hottest inactive node: 1975 | T=22.00 °C | Layer=0 | Position=[0.09987755 0.03784366 0.01484735]
+
+--- Block Complete | Block 9, Layer 0 | t=5.400 s ---
+Active: 1975 | Inactive: 11
+Global Tmin/Tmax: 22.00 / 3128.99 °C
+Active Tmax: 3128.99 °C | Substrate Tmax: 3128.99 °C | Deposit Tmax: 2316.85 °C
+Current block Tmin/Mean/Tmax: 287.83 / 287.83 / 287.83 °C
+Hottest node: 269 (substrate), layer=-1, T=3128.99 °C
+Inactive Tmax: 22.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 9, layer=0 , time=5.40 s, Tmax=3128.99 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 838.20 °C | Node 1974 [DEPOSITED MATERIAL] | Block 9 | Layer 0 | Position [0.09225755 0.03784366 0.01484735]
+Current block heat-source ΔT: min=265.83, max=265.83 °C
+after_heatsource | TC_0 | T=22.00 ° 
+after_heatsource | TC_1 | T=22.00 ° 
+after_heatsource | TC_2 | T=22.00 ° 
+after_heatsource | TC_3 | T=22.00 ° 
+after_heatsource | meltpool_probe | T=581.33 ° 
+after_conduction | TC_0 | T=22.00 ° 
+after_conduction | TC_1 | T=22.00 ° 
+after_conduction | TC_2 | T=22.00 ° 
+after_conduction | TC_3 | T=22.00 ° 
+after_conduction | meltpool_probe | T=581.28 ° 
+after_convection | TC_0 | T=22.00 ° 
+after_convection | TC_1 | T=22.00 ° 
+after_convection | TC_2 | T=22.00 ° 
+after_convection | TC_3 | T=22.00 ° 
+after_convection | meltpool_probe | T=581.28 ° 
+Hottest inactive node: 1976 | T=22.00 °C | Layer=0 | Position=[0.10749754 0.03784366 0.01484735]
+
+--- Block Complete | Block 10, Layer 0 | t=6.000 s ---
+Active: 1976 | Inactive: 10
+Global Tmin/Tmax: 22.00 / 3206.25 °C
+Active Tmax: 3206.25 °C | Substrate Tmax: 3206.25 °C | Deposit Tmax: 2390.02 °C
+Current block Tmin/Mean/Tmax: 287.83 / 287.83 / 287.83 °C
+Hottest node: 269 (substrate), layer=-1, T=3206.25 °C
+Inactive Tmax: 22.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 10, layer=0 , time=6.00 s, Tmax=3206.25 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 838.20 °C | Node 1975 [DEPOSITED MATERIAL] | Block 10 | Layer 0 | Position [0.09987755 0.03784366 0.01484735]
+Current block heat-source ΔT: min=265.83, max=265.83 °C
+after_heatsource | TC_0 | T=22.00 ° 
+after_heatsource | TC_1 | T=22.00 ° 
+after_heatsource | TC_2 | T=22.00 ° 
+after_heatsource | TC_3 | T=22.00 ° 
+after_heatsource | meltpool_probe | T=466.90 ° 
+after_conduction | TC_0 | T=22.00 ° 
+after_conduction | TC_1 | T=22.00 ° 
+after_conduction | TC_2 | T=22.00 ° 
+after_conduction | TC_3 | T=22.00 ° 
+after_conduction | meltpool_probe | T=466.90 ° 
+after_convection | TC_0 | T=22.00 ° 
+after_convection | TC_1 | T=22.00 ° 
+after_convection | TC_2 | T=22.00 ° 
+after_convection | TC_3 | T=22.00 ° 
+after_convection | meltpool_probe | T=466.90 ° 
+Hottest inactive node: 1977 | T=22.00 °C | Layer=0 | Position=[0.11511754 0.03784366 0.01484735]
+
+--- Block Complete | Block 11, Layer 0 | t=6.600 s ---
+Active: 1977 | Inactive: 9
+Global Tmin/Tmax: 22.00 / 3275.19 °C
+Active Tmax: 3275.19 °C | Substrate Tmax: 3275.19 °C | Deposit Tmax: 2455.69 °C
+Current block Tmin/Mean/Tmax: 287.83 / 287.83 / 287.83 °C
+Hottest node: 269 (substrate), layer=-1, T=3275.19 °C
+Inactive Tmax: 22.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 11, layer=0 , time=6.60 s, Tmax=3275.19 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 838.20 °C | Node 1976 [DEPOSITED MATERIAL] | Block 11 | Layer 0 | Position [0.10749754 0.03784366 0.01484735]
+Current block heat-source ΔT: min=265.83, max=265.83 °C
+after_heatsource | TC_0 | T=22.00 ° 
+after_heatsource | TC_1 | T=22.00 ° 
+after_heatsource | TC_2 | T=22.00 ° 
+after_heatsource | TC_3 | T=22.00 ° 
+after_heatsource | meltpool_probe | T=1168.83 ° 
+after_conduction | TC_0 | T=22.00 ° 
+after_conduction | TC_1 | T=22.00 ° 
+after_conduction | TC_2 | T=22.00 ° 
+after_conduction | TC_3 | T=22.00 ° 
+after_conduction | meltpool_probe | T=1168.83 ° 
+after_convection | TC_0 | T=22.00 ° 
+after_convection | TC_1 | T=22.00 ° 
+after_convection | TC_2 | T=22.00 ° 
+after_convection | TC_3 | T=22.00 ° 
+after_convection | meltpool_probe | T=1168.83 ° 
+Hottest inactive node: 1978 | T=22.00 °C | Layer=0 | Position=[0.12273754 0.03784366 0.01484735]
+
+--- Block Complete | Block 12, Layer 0 | t=7.200 s ---
+Active: 1978 | Inactive: 8
+Global Tmin/Tmax: 22.00 / 3337.44 °C
+Active Tmax: 3337.44 °C | Substrate Tmax: 3337.44 °C | Deposit Tmax: 2515.25 °C
+Current block Tmin/Mean/Tmax: 287.83 / 287.83 / 287.83 °C
+Hottest node: 269 (substrate), layer=-1, T=3337.44 °C
+Inactive Tmax: 22.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 12, layer=0 , time=7.20 s, Tmax=3337.44 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 838.20 °C | Node 1977 [DEPOSITED MATERIAL] | Block 12 | Layer 0 | Position [0.11511754 0.03784366 0.01484735]
+Current block heat-source ΔT: min=265.83, max=265.83 °C
+after_heatsource | TC_0 | T=22.00 ° 
+after_heatsource | TC_1 | T=22.00 ° 
+after_heatsource | TC_2 | T=22.00 ° 
+after_heatsource | TC_3 | T=22.00 ° 
+after_heatsource | meltpool_probe | T=1508.63 ° 
+after_conduction | TC_0 | T=22.00 ° 
+after_conduction | TC_1 | T=22.00 ° 
+after_conduction | TC_2 | T=22.00 ° 
+after_conduction | TC_3 | T=22.00 ° 
+after_conduction | meltpool_probe | T=1508.63 ° 
+after_convection | TC_0 | T=22.00 ° 
+after_convection | TC_1 | T=22.00 ° 
+after_convection | TC_2 | T=22.00 ° 
+after_convection | TC_3 | T=22.00 ° 
+after_convection | meltpool_probe | T=1508.63 ° 
+Hottest inactive node: 1979 | T=22.00 °C | Layer=0 | Position=[0.13035754 0.03784366 0.01484735]
+
+--- Block Complete | Block 13, Layer 0 | t=7.800 s ---
+Active: 1979 | Inactive: 7
+Global Tmin/Tmax: 22.00 / 3394.17 °C
+Active Tmax: 3394.17 °C | Substrate Tmax: 3394.17 °C | Deposit Tmax: 2569.75 °C
+Current block Tmin/Mean/Tmax: 287.83 / 287.83 / 287.83 °C
+Hottest node: 269 (substrate), layer=-1, T=3394.17 °C
+Inactive Tmax: 22.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 13, layer=0 , time=7.80 s, Tmax=3394.17 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 838.20 °C | Node 1978 [DEPOSITED MATERIAL] | Block 13 | Layer 0 | Position [0.12273754 0.03784366 0.01484735]
+Current block heat-source ΔT: min=265.83, max=265.83 °C
+after_heatsource | TC_0 | T=22.00 ° 
+after_heatsource | TC_1 | T=22.00 ° 
+after_heatsource | TC_2 | T=22.00 ° 
+after_heatsource | TC_3 | T=22.00 ° 
+after_heatsource | meltpool_probe | T=1731.07 ° 
+after_conduction | TC_0 | T=22.00 ° 
+after_conduction | TC_1 | T=22.00 ° 
+after_conduction | TC_2 | T=22.00 ° 
+after_conduction | TC_3 | T=22.00 ° 
+after_conduction | meltpool_probe | T=1731.07 ° 
+after_convection | TC_0 | T=22.00 ° 
+after_convection | TC_1 | T=22.00 ° 
+after_convection | TC_2 | T=22.00 ° 
+after_convection | TC_3 | T=22.00 ° 
+after_convection | meltpool_probe | T=1731.07 ° 
+Hottest inactive node: 1980 | T=22.00 °C | Layer=0 | Position=[0.13797754 0.03784366 0.01484735]
+
+--- Block Complete | Block 14, Layer 0 | t=8.400 s ---
+Active: 1980 | Inactive: 6
+Global Tmin/Tmax: 22.00 / 3446.29 °C
+Active Tmax: 3446.29 °C | Substrate Tmax: 3446.29 °C | Deposit Tmax: 2619.97 °C
+Current block Tmin/Mean/Tmax: 287.83 / 287.83 / 287.83 °C
+Hottest node: 269 (substrate), layer=-1, T=3446.29 °C
+Inactive Tmax: 22.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 14, layer=0 , time=8.40 s, Tmax=3446.29 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 838.20 °C | Node 1979 [DEPOSITED MATERIAL] | Block 14 | Layer 0 | Position [0.13035754 0.03784366 0.01484735]
+Current block heat-source ΔT: min=265.83, max=265.83 °C
+after_heatsource | TC_0 | T=22.00 ° 
+after_heatsource | TC_1 | T=22.00 ° 
+after_heatsource | TC_2 | T=22.00 ° 
+after_heatsource | TC_3 | T=22.00 ° 
+after_heatsource | meltpool_probe | T=1904.07 ° 
+after_conduction | TC_0 | T=22.00 ° 
+after_conduction | TC_1 | T=22.00 ° 
+after_conduction | TC_2 | T=22.00 ° 
+after_conduction | TC_3 | T=22.00 ° 
+after_conduction | meltpool_probe | T=1904.07 ° 
+after_convection | TC_0 | T=22.00 ° 
+after_convection | TC_1 | T=22.00 ° 
+after_convection | TC_2 | T=22.00 ° 
+after_convection | TC_3 | T=22.00 ° 
+after_convection | meltpool_probe | T=1904.07 ° 
+Hottest inactive node: 1981 | T=22.00 °C | Layer=0 | Position=[0.14559754 0.03784366 0.01484735]
+
+--- Block Complete | Block 15, Layer 0 | t=9.000 s ---
+Active: 1981 | Inactive: 5
+Global Tmin/Tmax: 22.00 / 3494.49 °C
+Active Tmax: 3494.49 °C | Substrate Tmax: 3494.49 °C | Deposit Tmax: 2666.55 °C
+Current block Tmin/Mean/Tmax: 287.83 / 287.83 / 287.83 °C
+Hottest node: 269 (substrate), layer=-1, T=3494.49 °C
+Inactive Tmax: 22.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 15, layer=0 , time=9.00 s, Tmax=3494.49 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 838.20 °C | Node 1980 [DEPOSITED MATERIAL] | Block 15 | Layer 0 | Position [0.13797754 0.03784366 0.01484735]
+Current block heat-source ΔT: min=265.83, max=265.83 °C
+after_heatsource | TC_0 | T=22.00 ° 
+after_heatsource | TC_1 | T=22.00 ° 
+after_heatsource | TC_2 | T=22.00 ° 
+after_heatsource | TC_3 | T=22.00 ° 
+after_heatsource | meltpool_probe | T=2038.38 ° 
+after_conduction | TC_0 | T=22.00 ° 
+after_conduction | TC_1 | T=22.00 ° 
+after_conduction | TC_2 | T=22.00 ° 
+after_conduction | TC_3 | T=22.00 ° 
+after_conduction | meltpool_probe | T=2038.38 ° 
+after_convection | TC_0 | T=22.00 ° 
+after_convection | TC_1 | T=22.00 ° 
+after_convection | TC_2 | T=22.00 ° 
+after_convection | TC_3 | T=22.00 ° 
+after_convection | meltpool_probe | T=2038.38 ° 
+Hottest inactive node: 1982 | T=22.00 °C | Layer=0 | Position=[0.15321754 0.03784366 0.01484735]
+
+--- Block Complete | Block 16, Layer 0 | t=9.600 s ---
+Active: 1982 | Inactive: 4
+Global Tmin/Tmax: 22.00 / 3539.31 °C
+Active Tmax: 3539.31 °C | Substrate Tmax: 3539.31 °C | Deposit Tmax: 2709.96 °C
+Current block Tmin/Mean/Tmax: 287.83 / 287.83 / 287.83 °C
+Hottest node: 269 (substrate), layer=-1, T=3539.31 °C
+Inactive Tmax: 22.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 16, layer=0 , time=9.60 s, Tmax=3539.31 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 838.20 °C | Node 1981 [DEPOSITED MATERIAL] | Block 16 | Layer 0 | Position [0.14559754 0.03784366 0.01484735]
+Current block heat-source ΔT: min=265.83, max=265.83 °C
+after_heatsource | TC_0 | T=22.00 ° 
+after_heatsource | TC_1 | T=22.00 ° 
+after_heatsource | TC_2 | T=22.00 ° 
+after_heatsource | TC_3 | T=22.00 ° 
+after_heatsource | meltpool_probe | T=2148.89 ° 
+after_conduction | TC_0 | T=22.00 ° 
+after_conduction | TC_1 | T=22.00 ° 
+after_conduction | TC_2 | T=22.00 ° 
+after_conduction | TC_3 | T=22.00 ° 
+after_conduction | meltpool_probe | T=2148.89 ° 
+after_convection | TC_0 | T=22.00 ° 
+after_convection | TC_1 | T=22.00 ° 
+after_convection | TC_2 | T=22.00 ° 
+after_convection | TC_3 | T=22.00 ° 
+after_convection | meltpool_probe | T=2148.89 ° 
+Hottest inactive node: 1983 | T=22.00 °C | Layer=0 | Position=[0.16083754 0.03784366 0.01484735]
+
+--- Block Complete | Block 17, Layer 0 | t=10.200 s ---
+Active: 1983 | Inactive: 3
+Global Tmin/Tmax: 22.00 / 3581.21 °C
+Active Tmax: 3581.21 °C | Substrate Tmax: 3581.21 °C | Deposit Tmax: 2750.62 °C
+Current block Tmin/Mean/Tmax: 287.83 / 287.83 / 287.83 °C
+Hottest node: 269 (substrate), layer=-1, T=3581.21 °C
+Inactive Tmax: 22.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 17, layer=0 , time=10.20 s, Tmax=3581.21 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 838.20 °C | Node 1982 [DEPOSITED MATERIAL] | Block 17 | Layer 0 | Position [0.15321754 0.03784366 0.01484735]
+Current block heat-source ΔT: min=265.83, max=265.83 °C
+after_heatsource | TC_0 | T=22.00 ° 
+after_heatsource | TC_1 | T=22.00 ° 
+after_heatsource | TC_2 | T=22.00 ° 
+after_heatsource | TC_3 | T=22.00 ° 
+after_heatsource | meltpool_probe | T=2242.93 ° 
+after_conduction | TC_0 | T=22.00 ° 
+after_conduction | TC_1 | T=22.00 ° 
+after_conduction | TC_2 | T=22.00 ° 
+after_conduction | TC_3 | T=22.00 ° 
+after_conduction | meltpool_probe | T=2242.93 ° 
+after_convection | TC_0 | T=22.00 ° 
+after_convection | TC_1 | T=22.00 ° 
+after_convection | TC_2 | T=22.00 ° 
+after_convection | TC_3 | T=22.00 ° 
+after_convection | meltpool_probe | T=2242.93 ° 
+Hottest inactive node: 1984 | T=22.00 °C | Layer=0 | Position=[0.16845754 0.03784366 0.01484735]
+
+--- Block Complete | Block 18, Layer 0 | t=10.800 s ---
+Active: 1984 | Inactive: 2
+Global Tmin/Tmax: 22.00 / 3620.53 °C
+Active Tmax: 3620.53 °C | Substrate Tmax: 3620.53 °C | Deposit Tmax: 2788.85 °C
+Current block Tmin/Mean/Tmax: 287.83 / 287.83 / 287.83 °C
+Hottest node: 269 (substrate), layer=-1, T=3620.53 °C
+Inactive Tmax: 22.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 18, layer=0 , time=10.80 s, Tmax=3620.53 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 838.20 °C | Node 1983 [DEPOSITED MATERIAL] | Block 18 | Layer 0 | Position [0.16083754 0.03784366 0.01484735]
+Current block heat-source ΔT: min=265.83, max=265.83 °C
+after_heatsource | TC_0 | T=22.00 ° 
+after_heatsource | TC_1 | T=22.00 ° 
+after_heatsource | TC_2 | T=22.00 ° 
+after_heatsource | TC_3 | T=22.00 ° 
+after_heatsource | meltpool_probe | T=2324.82 ° 
+after_conduction | TC_0 | T=22.00 ° 
+after_conduction | TC_1 | T=22.00 ° 
+after_conduction | TC_2 | T=22.00 ° 
+after_conduction | TC_3 | T=22.00 ° 
+after_conduction | meltpool_probe | T=2324.82 ° 
+after_convection | TC_0 | T=22.00 ° 
+after_convection | TC_1 | T=22.00 ° 
+after_convection | TC_2 | T=22.00 ° 
+after_convection | TC_3 | T=22.00 ° 
+after_convection | meltpool_probe | T=2324.82 ° 
+Hottest inactive node: 1985 | T=22.00 °C | Layer=0 | Position=[0.17607754 0.03784366 0.01484735]
+
+--- Block Complete | Block 19, Layer 0 | t=11.400 s ---
+Active: 1985 | Inactive: 1
+Global Tmin/Tmax: 22.00 / 3657.57 °C
+Active Tmax: 3657.57 °C | Substrate Tmax: 3657.57 °C | Deposit Tmax: 2824.93 °C
+Current block Tmin/Mean/Tmax: 287.83 / 287.83 / 287.83 °C
+Hottest node: 269 (substrate), layer=-1, T=3657.57 °C
+Inactive Tmax: 22.00 °C | Heated inactive (>ambient+1°C): 0
+Deposited block 19, layer=0 , time=11.40 s, Tmax=3657.57 °C
+Forced surface nodes: 0 
+Free surface nodes: 61
+Max heat-source ΔT: 838.20 °C | Node 1984 [DEPOSITED MATERIAL] | Block 19 | Layer 0 | Position [0.16845754 0.03784366 0.01484735]
+Current block heat-source ΔT: min=265.83, max=265.83 °C
+after_heatsource | TC_0 | T=22.00 ° 
+after_heatsource | TC_1 | T=22.00 ° 
+after_heatsource | TC_2 | T=22.00 ° 
+after_heatsource | TC_3 | T=22.00 ° 
+after_heatsource | meltpool_probe | T=2397.36 ° 
+after_conduction | TC_0 | T=22.00 ° 
+after_conduction | TC_1 | T=22.00 ° 
+after_conduction | TC_2 | T=22.00 ° 
+after_conduction | TC_3 | T=22.00 ° 
+after_conduction | meltpool_probe | T=2397.36 ° 
+after_convection | TC_0 | T=22.00 ° 
+after_convection | TC_1 | T=22.00 ° 
+after_convection | TC_2 | T=22.00 ° 
+after_convection | TC_3 | T=22.00 ° 
+after_convection | meltpool_probe | T=2397.36 ° 
+No inactive nodes remaining.
+
+--- Block Complete | Block 20, Layer 0 | t=12.000 s ---
+Active: 1986 | Inactive: 0
+Global Tmin/Tmax: 22.00 / 3692.60 °C
+Active Tmax: 3692.60 °C | Substrate Tmax: 3692.60 °C | Deposit Tmax: 2859.09 °C
+Current block Tmin/Mean/Tmax: 287.83 / 287.83 / 287.83 °C
+Hottest node: 269 (substrate), layer=-1, T=3692.60 °C
+Deposited block 20, layer=0 , time=12.00 s, Tmax=3692.60 °C
+Dwell after final layer 1 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+dwell | TC_0 | T=22.00 ° 
+dwell | TC_1 | T=22.00 ° 
+dwell | TC_2 | T=22.00 ° 
+dwell | TC_3 | T=22.00 ° 
+dwell | meltpool_probe | T=2397.36 ° 
+-------------------
+Simulation complete!
+
+Simulation end: 2026-12-14 11:17:14
+
+Simulated process time: 99.35 s 
+
+Computer calculation time: 36.92 s 
+
+Simulation diagnostics exported.
+Thermal stage rows: 197650
+Thermal summary rows: 100
+Statistics rows: 129
+Validation rows: 1970
+
+========== TRACKER EXPORT SUMMARY ==========
+Numerical diagnostic records: 129
+Thermal stage node records: 197650
+Thermal stage summary records: 100
+Five-point validation records: 1970
+
+========== SIMULATION SUMMARY ==========
+Maximum global temperature: 3692.5961171553904
+Stored states: 109
+Final simulated time: 99.34637551940823 s
+
+========== THERMOCOUPLE SUMMARY ==========
+TC_0: min=22.00 °C, max=22.00 °C, final=22.00 °C
+TC_1: min=22.00 °C, max=22.00 °C, final=22.00 °C
+TC_2: min=22.00 °C, max=22.00 °C, final=22.00 °C
+TC_3: min=22.00 °C, max=22.00 °C, final=22.00 °C
+
+------ FAR-END DEPOSITION CHECK ------
+Number of far-end nodes: 7
+Final far-end maximum temperature: 2139.413895814504
+Peak far-end temperature: 2139.413895814504
+
+------ GRAPH CONNECTIVITY ------
+Left mean weighted degree: 0.509133
+Right mean weighted degree: 0.406489
+
+------ PROBE DISTANCES ------
+TC_0 nearest substrate node: 1.338 mm
+TC_1 nearest substrate node: 4.047 mm
+TC_2 nearest substrate node: 2.302 mm
+TC_3 nearest substrate node: 3.180 mm
+Saved simulation data: C:\Users\Kayleigh\GraphThermalModel\Validation\Results\Simulation\thermal_history.npz
+Saved figure: C:\Users\Kayleigh\GraphThermalModel\Validation\Results\Simulation\Figures\thermocouple_history.png
+Saved figure: C:\Users\Kayleigh\GraphThermalModel\Validation\Results\Simulation\Figures\meltpool_probe_history.png
+Saved figure: C:\Users\Kayleigh\GraphThermalModel\Validation\Results\Simulation\Figures\global_temperature_history.png
+Saved figure: C:\Users\Kayleigh\GraphThermalModel\Validation\Results\Simulation\Figures\thermocouple_maximum.png
+Saved figure: C:\Users\Kayleigh\GraphThermalModel\Validation\Results\Simulation\Figures\final_3d_temperature.png
+Saved figure: C:\Users\Kayleigh\GraphThermalModel\Validation\Results\Simulation\Figures\thermocouple_locations.png
+Saved figure: C:\Users\Kayleigh\GraphThermalModel\Validation\Results\Simulation\Figures\experimental_thermocouple_history.png
+Loaded experimental data: C:\Users\Kayleigh\GraphThermalModel\A36Steel_Info\ThermalData\Processed\Pass_1\Thermocouples_Pass1.csv
+Saved figure: C:\Users\Kayleigh\GraphThermalModel\Validation\Results\Simulation\Figures\experimental_vs_simulated_thermocouples.png
+
+Simulation and plotting complete.
