@@ -1,6 +1,5 @@
-"""Calibrate a selected steel graph mesh; run beside revised mesh_convergence.py.
-Requires scipy, numpy, pandas, matplotlib and scikit-learn (Bayesian mode).
-"""
+#Calibrate a selected steel graph mesh; run beside revised mesh_convergence.py.
+
 from pathlib import Path
 from datetime import datetime
 import time

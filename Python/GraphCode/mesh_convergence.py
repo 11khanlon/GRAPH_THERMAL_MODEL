@@ -17,24 +17,77 @@ from config import GRAPH, BUILD
 import simulation_runner as runner
 
 PROBE_NAMES = runner.PROBE_NAMES
-NODE_DENSITIES = [.01, .02]
+# Study settings (density in nodes/mm³, epsilon in meters).
+NODE_DENSITIES = [.01, .011, .012, .013, .014, .015]
 #[.01, .025, .05, .075, .10, .125, .15, .175, .20]
 MAX_NODES = 40000
-MAX_SINGLE_MATRIX_GIB = 12.0  # NOT total RAM requirement
+MAX_SINGLE_MATRIX_GIB = 12.0  # One dense matrix, not total RAM.
 RANDOM_SEED = 12345
 EPSILON_SPACING_RATIO = 2.0
 SCALE_EPSILON_WITH_SPACING = True
-SCALE_GAIN_WITH_SPACING = True  # hypothesis: g*h^2 constant
-GAIN_REFERENCE_DENSITY = .10  # config gain interpreted at this density
-RMSE_TOLERANCE_C = 2.0  # applies to EACH TC
-PEAK_DIFFERENCE_TOLERANCE_C = 5.0
+SCALE_GAIN_WITH_SPACING = True  # Hypothesis: g*h² constant.
+GAIN_REFERENCE_DENSITY = .10  # Density associated with GRAPH['gain']; verify.
+TC_ACCURACY_F = 4.0
+TC_ACCURACY_C = TC_ACCURACY_F * 5.0 / 9.0
+TOLERANCE_FACTOR = 1.0
+RMSE_TOLERANCE_C = TOLERANCE_FACTOR * TC_ACCURACY_C
+PEAK_DIFFERENCE_TOLERANCE_C = TOLERANCE_FACTOR * TC_ACCURACY_C
 COMPARISON_DT_S = .25
-MIN_COMMON_SAMPLES = 3
+MIN_COMMON_SAMPLES = 6
 REQUIRED_CONSECUTIVE_PASSES = 2
-EARLY_STOP = True
-PREFLIGHT_ONLY = False  # True: run only inexpensive graph screening
+EARLY_STOP = False
+PREFLIGHT_ONLY = False
 PROJECT_DIR = Path(__file__).resolve().parents[2]
-OUTPUT_DIR = PROJECT_DIR / 'Validation' / 'Results' / 'MeshConvergence'
+ROOT = PROJECT_DIR / 'Validation' / 'Results' / 'MeshConvergence'
+RUN_ID = datetime.now().strftime('simulation_%Y%m%d_%H%M%S_%f')
+OUTPUT_DIR = ROOT / 'MeshConvergenceData' / RUN_ID
+
+
+def write_csv(table, path):
+    tmp = path.with_suffix('.tmp')
+    table.to_csv(tmp,index=False)
+    tmp.replace(path)
+
+
+def recommendation(status, selected=None):
+    write_csv(pd.DataFrame([dict(status=status, node_density=None if selected is None else selected['density'])]), OUTPUT_DIR/'recommendation.csv')
+
+
+def save_history(r):
+    path = OUTPUT_DIR / f"history_{r['density']:g}.npz"
+    tmp = path.with_suffix('.tmp')
+    with tmp.open('wb') as f:
+        np.savez_compressed(f, time=r['time'], temperature=r['temperature'],
+            probe_names=np.asarray(PROBE_NAMES), density=r['density'],
+            epsilon_m=r['epsilon_m'], gain=r['gain'], seed=RANDOM_SEED)
+    tmp.replace(path)
+
+
+def finest_plots(results):
+    if len(results)<2: return
+    fine=results[-1]; rows=[]; pairs=[]
+    for coarse in results[:-1]:
+        try: m,t,e=compare(coarse,fine)
+        except ValueError as exc:
+            print('Finest comparison skipped:',exc); continue
+        m['RMSE_vs_finest_C']=m.pop('RMSE_vs_next_C')
+        rows.append(dict(density=coarse['density'],n_nodes=coarse['n_nodes'],**m))
+        pairs.append((coarse['density'],t,e))
+    if not rows: return
+    table=pd.DataFrame(rows)
+    write_csv(table,OUTPUT_DIR/'finest_reference_summary.csv')
+    line_plot(table,'n_nodes',[f'{p}_RMSE_C' for p in PROBE_NAMES]+['RMSE_vs_finest_C'],'rmse_vs_finest.png','RMSE vs finest completed (°C)',RMSE_TOLERANCE_C)
+    for mode in ('all','extremes'):
+        fig,axes=plt.subplots(2,2,figsize=(12,8),sharex=True)
+        for k,ax in enumerate(axes.flat):
+            if mode=='all':
+                for d,t,e in pairs: ax.plot(t,e[:,k],label=f'{d:g} vs {fine["density"]:g}')
+                ax.set_ylabel('Coarse − finest (°C)')
+            else:
+                for r in (results[0],fine): ax.plot(r['time'],r['temperature'][:,k],label=f'{r["density"]:g}')
+                ax.set_ylabel('Temperature (°C)')
+            ax.set(title=PROBE_NAMES[k],xlabel='Time (s)'); ax.legend(); ax.grid(alpha=.3)
+        save_fig(fig,'error_vs_finest_time.png' if mode=='all' else 'smallest_vs_highest_density.png')
 
 
 def settings_for_density(density):
@@ -168,7 +221,8 @@ def main():
     OUTPUT_DIR.mkdir(parents=True,exist_ok=True)
     # Prevent stale successful selection from being reused after a failed study.
     for name in ['selected_density.csv','mesh_convergence_summary.csv']:
-        (OUTPUT_DIR/name).unlink(missing_ok=True)
+        (ROOT/name).unlink(missing_ok=True)
+    recommendation('incomplete — none recommended')
     densities=sorted(set(map(float,NODE_DENSITIES)))
     if len(densities)<REQUIRED_CONSECUTIVE_PASSES+1 or min(densities)<=0: raise ValueError('Insufficient positive densities for confirmation')
     print('STL:',BUILD['stl_file']); print('Verify geometry and steel properties before interpreting results.')
@@ -192,6 +246,7 @@ def main():
                 raise ValueError('Runner graph differs from feasible preflight')
             row={**f,**{k:v for k,v in r.items() if k not in ('time','temperature')},'passes_tolerance':False,'pair_pass':False}
             pd.DataFrame({'time_s':r['time'],**{p:r['temperature'][:,k] for k,p in enumerate(PROBE_NAMES)}}).to_csv(OUTPUT_DIR/f'tc_history_density_{d:g}.csv',index=False)
+            save_history(r)
             results.append(r); rows.append(row)
             if previous is not None:
                 prior,prior_row=previous
@@ -210,21 +265,29 @@ def main():
             traceback.print_exc(); previous=None; streak=0
             status.append(dict(node_density=d,status=f'failed: {exc}'))
         pd.DataFrame(rows).to_csv(OUTPUT_DIR/'mesh_convergence_summary.csv',index=False)
-        pd.DataFrame(status).to_csv(OUTPUT_DIR/'case_status.csv',index=False)
+        write_csv(pd.DataFrame(status),OUTPUT_DIR/'case_status.csv')
+        if rows:
+            plots(pd.DataFrame(feas),results,pd.DataFrame(rows),pairs)
+            finest_plots(results)
     pd.DataFrame(status).to_csv(OUTPUT_DIR/'case_status.csv',index=False)
     summary=pd.DataFrame(rows)
     if rows: summary.to_csv(OUTPUT_DIR/'mesh_convergence_summary.csv',index=False)
     plots(pd.DataFrame(feas),results,summary,pairs)
-    if selected is None:
+    finest_plots(results)
+    if selected is None or any(str(x['status']).startswith('failed') for x in status):
+        recommendation('none recommended — convergence not established or simulation failed')
         print('Convergence not established. Calibration must not start.'); return
-    pd.DataFrame([{**selected,'node_density':selected['density']}]).to_csv(OUTPUT_DIR/'selected_density.csv',index=False)
+    selection=pd.DataFrame([{**selected,'node_density':selected['density'],'run_id':RUN_ID}])
+    write_csv(selection,OUTPUT_DIR/'selected_density.csv')
+    recommendation('recommended',selected)
+    write_csv(selection,ROOT/'selected_density.csv')
     print('Selected density:',selected['density'],'nodes/mm³')
     print('Calibration is separate. Recheck convergence after calibration.')
 
 
 if __name__=='__main__':
-    log_dir=OUTPUT_DIR/'Logs'; log_dir.mkdir(parents=True,exist_ok=True)
-    log=log_dir/f"simulation_{datetime.now():%Y%m%d_%H%M%S}.txt"
+    log_dir=ROOT/'Logs'; log_dir.mkdir(parents=True,exist_ok=True)
+    log=log_dir/f"{RUN_ID}.txt"
     class Tee:
         def __init__(self,*streams): self.streams=streams
         def write(self,message):
@@ -233,5 +296,11 @@ if __name__=='__main__':
         def flush(self):
             for stream in self.streams: stream.flush()
     with log.open('w',encoding='utf-8') as f:
-        with redirect_stdout(Tee(sys.stdout,f)),redirect_stderr(Tee(sys.stderr,f)): main()
+        with redirect_stdout(Tee(sys.stdout,f)),redirect_stderr(Tee(sys.stderr,f)):
+            try: main()
+            except BaseException:
+                traceback.print_exc()
+                if OUTPUT_DIR.exists(): recommendation('interrupted or failed — none recommended')
+                (ROOT/'selected_density.csv').unlink(missing_ok=True)
+                raise
     print('Log:',log)

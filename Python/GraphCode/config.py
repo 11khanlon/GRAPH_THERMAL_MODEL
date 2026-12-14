@@ -51,24 +51,7 @@ WAAM = {
     "head_tip_radius": 0.8e-3,      # m
 }
 
-#--------LASER PARAMETERS---------
 
-LASER = {
-
-    "power": 415,            # Watts
-    "scan_speed": 8.5e-3,      # m/s
-    "layer_height": 0.1806e-3,   # meters
-    "hatch_width": 3e-3,    # meters
-    "meltpool_temperature": 2200,  # Goldak meltpool temperature, must be above liquidus and fully molten temperature
-    "goldak_C": 0.171, 
-
-    #visualization / process geometry
-    "standoff_distance": 4E-3, 
-    "head_height": 3.0e-3,         # m, visual geometry
-    "head_top_radius": 1.0e-3,     # m
-    "head_tip_radius": 0.8e-3,     # m
-    "beam_radius": 0.25e-3         # m
-}
 
 
 #---- BUILD GEOMETRY ----
@@ -109,8 +92,8 @@ BLOCK = {
 
 GRAPH = {
     "seed": 42,
-    "epsilon": 3e-3,  # neighborhood radius ε, m
-    "gain": 1E8,     # gain factor g, m^-2
+    "epsilon": 6e-3,  # neighborhood radius ε, m
+    "gain": 4E7,     # gain factor g, m^-2
     "node_density": 0.01 # node density, nodes/mm^3
 }
 
