@@ -1,9 +1,14 @@
 """
 Numerical feasibility and successive-resolution convergence (no experimental data)
-Run beside config.py and simulation_runner.py. Review STL and settings first
+Run beside config.py and simulation_runner.py. Review STL and settings first.
+New study: python mesh_convergence.py
+Reanalysis: python mesh_convergence.py --postprocess --source-run "simulation_..."
+Reanalysis requires only NumPy, pandas and Matplotlib (no solver imports).
 """
 from __future__ import annotations
 import sys
+import argparse
+import json
 import time
 import traceback
 from pathlib import Path
@@ -12,12 +17,8 @@ from contextlib import redirect_stdout, redirect_stderr
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from scipy.spatial import cKDTree
-from scipy.sparse.csgraph import connected_components
-from config import GRAPH, BUILD
-import simulation_runner as runner
-
-PROBE_NAMES = runner.PROBE_NAMES
+# Solver imports are intentionally deferred until a NEW simulation.
+PROBE_NAMES = ("TC_0", "TC_1", "TC_2", "TC_3")
 PROBE_GROUPS = {
     "All_Thermocouples": ("TC_0", "TC_1", "TC_2", "TC_3"),
     "TC_2_and_3": ("TC_2", "TC_3")}
@@ -43,6 +44,26 @@ MIN_COMMON_SAMPLES = 6
 REQUIRED_CONSECUTIVE_PASSES = 2
 EARLY_STOP = False
 PREFLIGHT_ONLY = False
+
+# Reanalysis never calls the thermal solver or modifies original run files.
+# Set MODE = "postprocess" and SOURCE_RUN to a saved simulation folder name
+# or full path. None automatically chooses the newest run with saved histories.
+MODE = "simulate"             # "simulate" or "postprocess"
+SOURCE_RUN = None
+UPDATE_PLOTS_DURING_RUN = False  # Raw histories/status always saved immediately.
+
+# Alternative criteria: keep original criterion available for comparison.
+RELATIVE_RMSE_TOLERANCE_PCT = 5.0
+MIN_REFERENCE_EXCURSION_C = 1.0
+RMSE_CHANGE_TOLERANCE_C = 0.25
+RMSE_CHANGE_TOLERANCE_PCT = 5.0
+TOLERANCE_FACTORS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0]
+# "absolute": original per-TC RMSE + peak; "relative": relative RMSE + peak;
+# "absolute_and_finest": original plus finest reference at same tolerance;
+# "absolute_and_stable": original plus absolute RMSE stabilization.
+# Stabilization alone is deliberately never a selection rule.
+SELECTION_RULE = "absolute"
+
 PROJECT_DIR = Path(__file__).resolve().parents[2]
 ROOT = PROJECT_DIR / 'Validation' / 'Results' / 'MeshConvergence'
 RUN_ID = datetime.now().strftime('simulation_%Y%m%d_%H%M%S_%f')
@@ -82,7 +103,7 @@ def finest_plots(results, names, out):
     if not rows: return
     table=pd.DataFrame(rows)
     write_csv(table,out/'finest_reference_summary.csv')
-    line_plot(table,'n_nodes',[f'{p}_RMSE_C' for p in names]+['RMSE_vs_finest_C'],'rmse_vs_finest.png','RMSE vs finest completed (°C)',RMSE_TOLERANCE_C, out=out)
+    line_plot(table,'n_nodes',[f'{p}_RMSE_C' for p in names]+['RMSE_vs_finest_C'],'rmse_vs_finest_pooled.png','RMSE vs finest completed (°C)',RMSE_TOLERANCE_C, out=out)
     for mode in ('all','extremes'):
         fig,axes=plt.subplots((len(names)+1)//2,2,figsize=(12,4*((len(names)+1)//2)),sharex=True,squeeze=False)
         for k,ax in enumerate(axes.flat):
@@ -119,7 +140,7 @@ def preflight(settings):
     try:
         GRAPH.update(node_density=settings['density'], epsilon=settings['epsilon_m'], gain=settings['gain'])
         np.random.seed(RANDOM_SEED)
-        if hasattr(runner, '_material_class'):
+        if not hasattr(runner, 'SubstrateMaterial') and hasattr(runner, '_material_class'):
             substrate = runner._material_class(runner.SUBSTRATE_MATERIAL_CLASS)()
             wire = runner._material_class(runner.WIRE_MATERIAL_CLASS)()
         else:
@@ -163,7 +184,7 @@ def compare(coarse, fine, names=PROBE_NAMES):
     a, b = np.asarray(coarse['time']), np.asarray(fine['time'])
     x, y = np.asarray(coarse['temperature']), np.asarray(fine['temperature'])
     for t, z in [(a,x),(b,y)]:
-        if z.shape != (len(t),len(names)) or not np.isfinite(z).all() or not np.isfinite(t).all() or np.any(np.diff(t)<=0):
+        if len(t)<2 or z.shape != (len(t),len(names)) or not np.isfinite(z).all() or not np.isfinite(t).all() or np.any(np.diff(t)<=0):
             raise ValueError('Invalid temperature history')
     if not np.allclose([a[0],a[-1]],[b[0],b[-1]],rtol=0,atol=1e-6):
         raise ValueError('Simulation time windows differ; check geometry/time settings')
@@ -181,6 +202,15 @@ def compare(coarse, fine, names=PROBE_NAMES):
                pair_pass=bool(rmse.max()<=RMSE_TOLERANCE_C and peak.max()<=PEAK_DIFFERENCE_TOLERANCE_C))
     for k,name in enumerate(names):
         row[f'{name}_RMSE_C']=rmse[k]; row[f'{name}_peak_difference_C']=peak[k]
+    excursion = np.ptp(y, axis=0)
+    relative = np.divide(100.0*rmse, excursion, out=np.full_like(rmse,np.nan),
+                         where=excursion>=MIN_REFERENCE_EXCURSION_C)
+    for k,name in enumerate(names):
+        row[f'{name}_reference_excursion_C'] = excursion[k]
+        row[f'{name}_relative_RMSE_pct'] = relative[k]
+    row['max_relative_RMSE_pct'] = float(relative.max()) if np.isfinite(relative).all() else np.nan
+    row['relative_pass'] = bool(np.isfinite(relative).all() and
+                                np.all(relative<=RELATIVE_RMSE_TOLERANCE_PCT))
     return row,t,error
 
 
@@ -191,7 +221,7 @@ def save_fig(fig,name,out=OUTPUT_DIR):
 def line_plot(table,x,ys,name,ylabel,threshold=None,out=OUTPUT_DIR):
     fig,ax=plt.subplots(figsize=(9,5))
     for y in ys:
-        if y in table and table[y].notna().any(): ax.plot(table[x],table[y], 'o-',label=y)
+        if x in table and y in table and table[y].notna().any(): ax.plot(table[x],table[y], 'o-',label=y)
     if threshold is not None: ax.axhline(threshold,ls='--',label='Tolerance')
     ax.set(xlabel=x,ylabel=ylabel); ax.grid(alpha=.3)
     if ax.get_legend_handles_labels()[0]: ax.legend()
@@ -223,46 +253,181 @@ def plots(feas, results, summary, pairs, names, out):
         save_fig(fig,'rmse_vs_time.png',out)
 
 
-def analyze_group(feas, results, status, names, out, final=False):
+def save_analysis_settings(out, densities, source, complete):
+    keys = ('TC_ACCURACY_F', 'TC_ACCURACY_C', 'TOLERANCE_FACTOR',
+            'RMSE_TOLERANCE_C', 'PEAK_DIFFERENCE_TOLERANCE_C',
+            'RELATIVE_RMSE_TOLERANCE_PCT', 'MIN_REFERENCE_EXCURSION_C',
+            'RMSE_CHANGE_TOLERANCE_C', 'RMSE_CHANGE_TOLERANCE_PCT',
+            'COMPARISON_DT_S', 'MIN_COMMON_SAMPLES', 'REQUIRED_CONSECUTIVE_PASSES',
+            'TOLERANCE_FACTORS', 'SELECTION_RULE')
+    settings = {k: globals()[k] for k in keys}
+    settings.update(source_run=str(source), planned_densities=list(densities),
+                    complete=bool(complete), probe_groups=PROBE_GROUPS)
+    (out/'analysis_settings.json').write_text(json.dumps(settings, indent=2), encoding='utf-8')
+
+
+def consecutive_candidate(rows, predicate):
+    """Smallest coarse density starting a consecutive sequence of passes."""
+    streak = 0
+    for i, row in enumerate(rows):
+        streak = streak+1 if predicate(row) else 0
+        if streak >= REQUIRED_CONSECUTIVE_PASSES:
+            return rows[i-REQUIRED_CONSECUTIVE_PASSES+1]
+    return None
+
+
+def extra_plots(summary, sensitivity, names, out):
+    if summary.empty:
+        return
+    specifications = [
+        ('absolute_rmse_vs_density.png', 'RMSE_C', 'RMSE vs next density (°C)', RMSE_TOLERANCE_C),
+        ('peak_difference_vs_density.png', 'peak_difference_C', 'Peak difference (°C)', PEAK_DIFFERENCE_TOLERANCE_C),
+        ('relative_rmse_vs_density.png', 'relative_RMSE_pct', 'RMSE / finer temperature excursion (%)', RELATIVE_RMSE_TOLERANCE_PCT),
+        ('rmse_change_vs_density.png', 'RMSE_change_C', 'Change in successive RMSE (°C)', RMSE_CHANGE_TOLERANCE_C),
+        ('rmse_percent_change_vs_density.png', 'RMSE_change_pct', 'Change in successive RMSE (%)', RMSE_CHANGE_TOLERANCE_PCT),
+        ('rmse_vs_finest.png', 'RMSE_vs_finest_C', 'RMSE vs finest completed (°C)', RMSE_TOLERANCE_C),
+    ]
+    for filename, suffix, ylabel, threshold in specifications:
+        line_plot(summary, 'density', [f'{p}_{suffix}' for p in names], filename, ylabel, threshold, out)
+    line_plot(summary, 'total_seconds' if 'total_seconds' in summary else 'density',
+              ['max_TC_RMSE_C','RMSE_vs_next_C'], 'accuracy_vs_runtime.png',
+              'RMSE vs next density (°C)', RMSE_TOLERANCE_C, out) if 'total_seconds' in summary and summary['total_seconds'].notna().any() else None
+    cols = ['absolute_pass','relative_with_peak_pass','stabilization_pass',
+            'percent_stabilization_pass','finest_pass','selection_pair_pass']
+    matrix = summary[cols].astype(float).to_numpy().T
+    fig, ax = plt.subplots(figsize=(max(9, len(summary)*.8), 5))
+    from matplotlib.colors import ListedColormap
+    cmap = ListedColormap(['#be5353','#4b9163']); cmap.set_bad('#c8c8c8')
+    ax.imshow(np.ma.masked_invalid(matrix), vmin=0,vmax=1,aspect='auto',cmap=cmap)
+    ax.set_xticks(range(len(summary)), [f'{d:g}' for d in summary.density])
+    ax.set_yticks(range(len(cols)), [c.replace('_',' ') for c in cols])
+    ax.set_xlabel('Coarse density (nodes/mm³)')
+    for i in range(matrix.shape[0]):
+        for j in range(matrix.shape[1]):
+            val=matrix[i,j]
+            ax.text(j,i,'N/A' if np.isnan(val) else 'PASS' if val else 'FAIL',ha='center',va='center',fontsize=8)
+    save_fig(fig,'convergence_criteria_matrix.png',out)
+    fig,ax=plt.subplots(figsize=(9,5))
+    ax.plot(sensitivity.tolerance_C,sensitivity.candidate_density,'o-',label='Absolute RMSE + peak')
+    ax.plot(sensitivity.tolerance_C,sensitivity.candidate_with_finest_density,'s--',label='Also require finest agreement')
+    ax.set(xlabel='Tolerance (°C)',ylabel='Smallest candidate density (nodes/mm³)')
+    if sensitivity.candidate_density.isna().all() and sensitivity.candidate_with_finest_density.isna().all():
+        ax.text(.5,.5,'No candidate at tested tolerances',transform=ax.transAxes,ha='center')
+    ax.grid(alpha=.3); ax.legend(); save_fig(fig,'tolerance_sensitivity.png',out)
+
+
+def analyze_group(feas, results, status, names, out, final=False, source_id=None):
     out.mkdir(parents=True, exist_ok=True)
     indices = [PROBE_NAMES.index(p) for p in names]
-    subset = [{**r, 'temperature': r['temperature'][:, indices]} for r in results]
+    subset = sorted([{**r, 'temperature': r['temperature'][:, indices]} for r in results],
+                    key=lambda r:r['density'])
     by_density = {r['density']: r for r in subset}
-    rows, pairs, streak, previous, selected = [], [], 0, None, None
+    rows, pairs, previous, previous_metrics = [], [], None, None
+    status_by_density={float(x['node_density']):x['status'] for x in status}
     failed = any(str(x['status']).startswith(('failed', 'preflight failed')) for x in status)
-    for f in feas:
+    for f in sorted(feas,key=lambda x:x['density']):
         d = f['density']
-        if d not in by_density:
-            previous = None; streak = 0
-            continue
-        r = by_density[d]
-        row = {**f, **{k:v for k,v in r.items() if k not in ('time','temperature')},
-               'passes_tolerance':False, 'pair_pass':False}
+        r = by_density.get(d)
+        row = {**f, **({k:v for k,v in r.items() if k not in ('time','temperature')} if r else {}),
+               'case_status':status_by_density.get(d,'not run'),
+               'passes_tolerance':False, 'pair_pass':False,
+               **{k:np.nan for k in ('absolute_pass','relative_with_peak_pass','stabilization_pass',
+                                    'percent_stabilization_pass','finest_pass','selection_pair_pass')}}
         rows.append(row)
+        if r is None:
+            previous = previous_metrics = None
+            continue
         if previous is not None:
             prior, prior_row = previous
             try:
                 metrics,t,e = compare(prior,r,names)
             except ValueError as exc:
-                print('Comparison failed:',exc); failed=True; streak=0
+                print('Comparison failed:',exc); failed=True; previous_metrics=None
             else:
                 prior_row.update(metrics)
+                prior_row['absolute_pass'] = metrics['pair_pass']
+                prior_row['relative_with_peak_pass'] = bool(metrics['relative_pass'] and metrics['max_peak_difference_C']<=PEAK_DIFFERENCE_TOLERANCE_C)
+                if previous_metrics is not None:
+                    changes=[]; pct_changes=[]
+                    for p in names:
+                        old=previous_metrics[f'{p}_RMSE_C']; new=metrics[f'{p}_RMSE_C']
+                        change=abs(new-old)
+                        pct=100*change/old if old>1e-12 else (0.0 if change<=1e-12 else np.nan)
+                        prior_row[f'{p}_RMSE_change_C']=change
+                        prior_row[f'{p}_RMSE_change_pct']=pct
+                        changes.append(change); pct_changes.append(pct)
+                    prior_row['stabilization_pass']=bool(max(changes)<=RMSE_CHANGE_TOLERANCE_C)
+                    prior_row['percent_stabilization_pass']=bool(np.isfinite(pct_changes).all() and max(pct_changes)<=RMSE_CHANGE_TOLERANCE_PCT)
+                previous_metrics=metrics
                 pairs.append((f"{prior['density']:g} vs {d:g}",t,e))
                 write_csv(pd.DataFrame({'time_s':t, **{p:e[:,k] for k,p in enumerate(names)}}),
                           out/f"error_{prior['density']:g}_vs_{d:g}.csv")
-                streak = streak+1 if metrics['pair_pass'] else 0
-                if streak >= REQUIRED_CONSECUTIVE_PASSES:
-                    candidate = rows[-REQUIRED_CONSECUTIVE_PASSES-1]
-                    candidate['passes_tolerance'] = True
-                    if selected is None: selected = candidate
         previous = (r,row)
+
+    if len(subset)>1:
+        fine=subset[-1]
+        for row in rows:
+            r=by_density.get(row['density'])
+            if r is None or r is fine:
+                continue   # self-error is not convergence evidence
+            try:
+                m,_,_=compare(r,fine,names)
+            except ValueError:
+                failed=True
+                continue
+            row['finest_density']=fine['density']
+            row['RMSE_vs_finest_C']=m['RMSE_vs_next_C']
+            row['max_TC_RMSE_vs_finest_C']=m['max_TC_RMSE_C']
+            row['finest_max_peak_difference_C']=m['max_peak_difference_C']
+            row['finest_pass']=m['pair_pass']
+            for p in names:
+                row[f'{p}_RMSE_vs_finest_C']=m[f'{p}_RMSE_C']
+
+    def yes(row,key):
+        value=row.get(key)
+        return isinstance(value,(bool,np.bool_)) and bool(value)
+    rules={
+        'absolute':lambda r:yes(r,'absolute_pass'),
+        'relative':lambda r:yes(r,'relative_with_peak_pass'),
+        'absolute_and_finest':lambda r:yes(r,'absolute_pass') and yes(r,'finest_pass'),
+        'absolute_and_stable':lambda r:yes(r,'absolute_pass') and yes(r,'stabilization_pass')}
+    if SELECTION_RULE not in rules:
+        raise ValueError(f'Unexpected SELECTION_RULE: {SELECTION_RULE}')
+    for row in rows:
+        if 'RMSE_vs_next_C' in row:
+            row['selection_pair_pass']=rules[SELECTION_RULE](row)
+    selected=consecutive_candidate(rows,rules[SELECTION_RULE])
+    if selected is not None:
+        selected['passes_tolerance']=True
+    alternatives=[]
+    for rule,predicate in rules.items():
+        candidate=consecutive_candidate(rows,predicate)
+        alternatives.append(dict(rule=rule,candidate_density=None if candidate is None else candidate['density'],
+                                 formal_recommendation=bool(final and not failed and candidate is not None)))
+    write_csv(pd.DataFrame(alternatives),out/'criterion_recommendations.csv')
+    sensitivity=[]
+    for factor in TOLERANCE_FACTORS:
+        tol=factor*TC_ACCURACY_C
+        def pair_ok(r):
+            return r.get('max_TC_RMSE_C',np.inf)<=tol and r.get('max_peak_difference_C',np.inf)<=tol
+        def fine_ok(r):
+            return pair_ok(r) and r.get('max_TC_RMSE_vs_finest_C',np.inf)<=tol and r.get('finest_max_peak_difference_C',np.inf)<=tol
+        a=consecutive_candidate(rows,pair_ok); b=consecutive_candidate(rows,fine_ok)
+        sensitivity.append(dict(tolerance_factor=factor,tolerance_C=tol,
+               candidate_density=np.nan if a is None else a['density'],
+               candidate_with_finest_density=np.nan if b is None else b['density']))
+    sensitivity=pd.DataFrame(sensitivity)
+    write_csv(sensitivity,out/'tolerance_sensitivity.csv')
     summary = pd.DataFrame(rows)
     write_csv(summary,out/'mesh_convergence_summary.csv')
-    plots(pd.DataFrame(feas),subset,summary,pairs,names,out)
-    finest_plots(subset,names,out)
+    if not summary.empty:
+        plots(pd.DataFrame(feas),subset,summary,pairs,names,out)
+        finest_plots(subset,names,out)
+        extra_plots(summary,sensitivity,names,out)
     if final and selected is not None and not failed:
         selection = pd.DataFrame([{**selected,'node_density':selected['density'],
-                                   'run_id':RUN_ID,'probe_group':out.name}])
+                                   'run_id':source_id or RUN_ID,'probe_group':out.name,
+                                   'selection_rule':SELECTION_RULE}])
         write_csv(selection,out/'selected_density.csv')
         recommendation('recommended',selected,out)
         print(out.name, 'selected density:',selected['density'])
@@ -271,7 +436,80 @@ def analyze_group(feas, results, status, names, out, final=False):
     return None
 
 
+def postprocess(source=None):
+    base=ROOT/'MeshConvergenceData'
+    if source is None:
+        runs=sorted(p for p in base.glob('simulation_*') if any(p.glob('history_*.npz')))
+        if not runs:
+            raise FileNotFoundError(f'No saved histories under {base}')
+        source=runs[-1]
+    else:
+        source=Path(source)
+        if not source.is_dir(): source=base/source
+    source=source.resolve()
+    if not source.is_dir(): raise FileNotFoundError(source)
+    out=source/'PostProcessing'/datetime.now().strftime('analysis_%Y%m%d_%H%M%S_%f')
+    out.mkdir(parents=True)
+    feas=pd.read_csv(source/'feasibility_summary.csv').to_dict('records')
+    status=pd.read_csv(source/'case_status.csv').to_dict('records')
+    if not feas: raise ValueError('No saved feasibility records')
+    status_by_density={float(r['node_density']):str(r['status']) for r in status}
+    settings_file=source/'analysis_settings.json'
+    settings=json.loads(settings_file.read_text(encoding='utf-8')) if settings_file.exists() else {}
+    planned=settings.get('planned_densities', [r['density'] for r in feas])
+    complete=(set(map(float,planned))=={float(r['density']) for r in feas}
+              and settings.get('complete',True))
+    results=[]
+    # Recover runtime metadata from group summary for runs made with an older script.
+    old_summary=source/'All_Thermocouples'/'mesh_convergence_summary.csv'
+    old={}
+    if old_summary.exists() and old_summary.stat().st_size>1:
+        table=pd.read_csv(old_summary)
+        old={float(row['density']):row for row in table.to_dict('records')} if 'density' in table else {}
+    for f in feas:
+        d=float(f['density']); state=status_by_density.get(d)
+        if state is None or state=='preflight only' or state.startswith(('failed','preflight failed')):
+            complete=False
+        if state!='ok':
+            if f.get('feasible') is True: complete=False
+            continue
+        try:
+            if f.get('feasible') != True or f['n_components_full_graph']!=1 or f['isolated_nodes']!=0:
+                raise ValueError('Saved graph failed connectivity checks')
+            with np.load(source/f'history_{d:g}.npz',allow_pickle=False) as data:
+                names=list(data['probe_names'].astype(str))
+                if not set(PROBE_NAMES).issubset(names): raise ValueError('Missing probe names')
+                r={**f,'density':d,'time':np.asarray(data['time'],float),
+                   'temperature':np.asarray(data['temperature'],float)[:,[names.index(p) for p in PROBE_NAMES]]}
+                for key,expected in [('density',d),('epsilon_m',f['epsilon_m']),('gain',f['gain'])]:
+                    if not np.isclose(float(data[key]),expected,rtol=1e-9,atol=1e-12): raise ValueError(f'History metadata mismatch: {key}')
+                if len(r['time'])<2 or r['temperature'].shape!=(len(r['time']),len(PROBE_NAMES)) or not np.isfinite(r['temperature']).all() or not np.isfinite(r['time']).all() or np.any(np.diff(r['time'])<=0):
+                    raise ValueError('Invalid saved history')
+            metadata=source/f'case_metadata_{d:g}.csv'
+            extra=pd.read_csv(metadata).iloc[0].to_dict() if metadata.exists() else old.get(d,{})
+            for key in ('graph_seconds','total_seconds'):
+                if key in extra: r[key]=extra[key]
+            results.append(r)
+        except Exception as exc:
+            print(f'Cannot load density {d:g}: {exc}')
+            complete=False
+    save_analysis_settings(out, planned, source,complete)
+    for group,names in PROBE_GROUPS.items():
+        analyze_group(feas,results,status,names,out/group,final=complete,source_id=source.name)
+    print(f'Reanalysis complete. Original results unchanged. Saved to: {out}')
+    if not complete: print('Incomplete or failed source study: no formal recommendation.')
+    if not settings: print('Older source: planned densities inferred from saved feasibility table.')
+    return out
+
+
 def main():
+    global GRAPH, BUILD, runner, cKDTree, connected_components
+    from config import GRAPH, BUILD
+    import simulation_runner as runner
+    from scipy.spatial import cKDTree
+    from scipy.sparse.csgraph import connected_components
+    if tuple(runner.PROBE_NAMES) != PROBE_NAMES:
+        raise ValueError("Runner probe names/order differ from configured PROBE_NAMES.")
     OUTPUT_DIR.mkdir(parents=True,exist_ok=True)
     for name in ['selected_density.csv','mesh_convergence_summary.csv']:
         (ROOT/name).unlink(missing_ok=True)
@@ -283,6 +521,7 @@ def main():
     densities=sorted(set(map(float,NODE_DENSITIES)))
     if len(densities)<REQUIRED_CONSECUTIVE_PASSES+1 or min(densities)<=0:
         raise ValueError('Insufficient positive densities for confirmation')
+    save_analysis_settings(OUTPUT_DIR, densities, source=OUTPUT_DIR, complete=False)
     print('STL:',BUILD['stl_file'])
     feas=[]; results=[]; status=[]
     for d in densities:
@@ -303,23 +542,36 @@ def main():
                 if r['n_nodes']!=f['n_nodes'] or r['n_components_full_graph']!=1 or r['isolated_nodes']!=0:
                     raise ValueError('Runner graph differs from feasible preflight')
                 pd.DataFrame({'time_s':r['time'],**{p:r['temperature'][:,k] for k,p in enumerate(PROBE_NAMES)}}).to_csv(OUTPUT_DIR/f'tc_history_density_{d:g}.csv',index=False)
+                write_csv(pd.DataFrame([{**f, **{k:v for k,v in r.items() if k not in ('time','temperature')}}]),
+                          OUTPUT_DIR/f'case_metadata_{d:g}.csv')
                 save_history(r); results.append(r)
                 status.append(dict(node_density=d,status='ok'))
             except Exception as exc:
                 traceback.print_exc(); status.append(dict(node_density=d,status=f'failed: {exc}'))
         write_csv(pd.DataFrame(status),OUTPUT_DIR/'case_status.csv')
-        for group,names in PROBE_GROUPS.items():
-            analyze_group(feas,results,status,names,OUTPUT_DIR/group)
+        if UPDATE_PLOTS_DURING_RUN:
+            for group,names in PROBE_GROUPS.items():
+                analyze_group(feas,results,status,names,OUTPUT_DIR/group)
     selections={group:analyze_group(feas,results,status,names,OUTPUT_DIR/group,final=True)
                 for group,names in PROBE_GROUPS.items()}
     all_selection=selections.get('All_Thermocouples')
     if all_selection is not None:
         write_csv(all_selection,ROOT/'selected_density.csv')
     write_csv(pd.read_csv(OUTPUT_DIR/'All_Thermocouples'/'mesh_convergence_summary.csv'),ROOT/'mesh_convergence_summary.csv') if results else None
+    save_analysis_settings(OUTPUT_DIR, densities, source=OUTPUT_DIR, complete=True)
+    print('Simulation results:', OUTPUT_DIR)
     print('Calibration is separate. Recheck convergence after calibration.')
 
 
 if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--postprocess', action='store_true', help='Analyze saved histories without solving again')
+    parser.add_argument('--source-run', help='Saved run directory or simulation folder name')
+    args=parser.parse_args()
+    if args.postprocess or args.source_run or MODE=='postprocess':
+        postprocess(args.source_run or SOURCE_RUN)
+        sys.exit(0)
+    if MODE!='simulate': raise ValueError(f'Invalid MODE: {MODE}')
     log_dir=ROOT/'Logs'; log_dir.mkdir(parents=True,exist_ok=True)
     log=log_dir/f"{RUN_ID}.txt"
     class Tee:
