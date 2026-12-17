@@ -24,7 +24,7 @@ PROBE_GROUPS = {
     "TC_2_and_3": ("TC_2", "TC_3")}
 
 # Study settings (density in nodes/mm³, epsilon in meters).
-NODE_DENSITIES = [.01, .025, .05, .075, .10, .125, .15, .175] 
+NODE_DENSITIES = [.01, .025, .05, .075, .10, .125, .15, .175, .20] 
 #[.01, .011, .012, .013, .014, .015]
 
 MAX_NODES = 40000
@@ -51,6 +51,11 @@ PREFLIGHT_ONLY = False
 MODE = "simulate"             # "simulate" or "postprocess"
 SOURCE_RUN = None
 UPDATE_PLOTS_DURING_RUN = False  # Raw histories/status always saved immediately.
+
+# Figure settings. CSV/NPZ files stay in their existing locations.
+FIGURE_FOLDER_NAME = "Figures"
+FIGURE_DPI = 300
+SHOW_FIGURES = False  # True: show each saved figure; close its window to continue.
 
 # Alternative criteria: keep original criterion available for comparison.
 RELATIVE_RMSE_TOLERANCE_PCT = 5.0
@@ -214,8 +219,23 @@ def compare(coarse, fine, names=PROBE_NAMES):
     return row,t,error
 
 
-def save_fig(fig,name,out=OUTPUT_DIR):
-    fig.tight_layout(); fig.savefig(out/name,dpi=180); plt.close(fig)
+def save_fig(fig, name, out=OUTPUT_DIR):
+    """Save all figures separately from CSVs, and optionally display them."""
+    figures_dir = Path(out) / FIGURE_FOLDER_NAME
+    figures_dir.mkdir(parents=True, exist_ok=True)
+    figure_path = figures_dir / name
+
+    try:
+        fig.tight_layout()
+        fig.savefig(figure_path, dpi=FIGURE_DPI, bbox_inches="tight")
+        print(f"Saved figure: {figure_path.resolve()}", flush=True)
+
+        if SHOW_FIGURES:
+            plt.show(block=True)
+    finally:
+        plt.close(fig)
+
+    return figure_path
 
 
 def line_plot(table,x,ys,name,ylabel,threshold=None,out=OUTPUT_DIR):
@@ -259,7 +279,7 @@ def save_analysis_settings(out, densities, source, complete):
             'RELATIVE_RMSE_TOLERANCE_PCT', 'MIN_REFERENCE_EXCURSION_C',
             'RMSE_CHANGE_TOLERANCE_C', 'RMSE_CHANGE_TOLERANCE_PCT',
             'COMPARISON_DT_S', 'MIN_COMMON_SAMPLES', 'REQUIRED_CONSECUTIVE_PASSES',
-            'TOLERANCE_FACTORS', 'SELECTION_RULE')
+            'TOLERANCE_FACTORS', 'SELECTION_RULE', 'FIGURE_FOLDER_NAME', 'FIGURE_DPI', 'SHOW_FIGURES')
     settings = {k: globals()[k] for k in keys}
     settings.update(source_run=str(source), planned_densities=list(densities),
                     complete=bool(complete), probe_groups=PROBE_GROUPS)
@@ -567,7 +587,9 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--postprocess', action='store_true', help='Analyze saved histories without solving again')
     parser.add_argument('--source-run', help='Saved run directory or simulation folder name')
+    parser.add_argument('--show-figures', action='store_true', help='Display each figure after saving it')
     args=parser.parse_args()
+    SHOW_FIGURES = SHOW_FIGURES or args.show_figures
     if args.postprocess or args.source_run or MODE=='postprocess':
         postprocess(args.source_run or SOURCE_RUN)
         sys.exit(0)
