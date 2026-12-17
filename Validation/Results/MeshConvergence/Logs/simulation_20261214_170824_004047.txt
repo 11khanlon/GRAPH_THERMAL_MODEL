@@ -1,18 +1,15 @@
 STL: C:\\Users\\Kayleigh\\GraphThermalModel\\STL\\SingleTrak.stl
-Verify geometry and steel properties before interpreting results.
-
 Preflight: {'density': 0.01, 'characteristic_spacing_mm': 4.641588833612778, 'epsilon_m': 0.009283177667225556, 'gain': 8617738.760127535, 'eta': 2.0, 'gamma': 185.6635533445111}
 Loading STL...
-STL loaded in 0.07 seconds. Success!
+STL loaded in 0.08 seconds. Success!
 Substrate Nodes : 1966
 Deposition Nodes: 15
 Total Nodes     : 1981
 Neighborhood radius = 0.009283177667225556
 Gaussian sigma = 0.002340599789411367
 
- Graph assembly time: 0.24 s 
+ Graph assembly time: 0.30 s 
 Adjacency matrix complete.
-
 Preflight: {'density': 0.011, 'characteristic_spacing_mm': 4.496443130226091, 'epsilon_m': 0.008992886260452183, 'gain': 9183081.69866222, 'eta': 2.0, 'gamma': 185.66355334451112}
 Loading STL...
 STL loaded in 0.00 seconds. Success!
@@ -22,9 +19,8 @@ Total Nodes     : 2178
 Neighborhood radius = 0.008992886260452183
 Gaussian sigma = 0.002247038966169248
 
- Graph assembly time: 0.29 s 
+ Graph assembly time: 0.25 s 
 Adjacency matrix complete.
-
 Preflight: {'density': 0.012, 'characteristic_spacing_mm': 4.367902323681494, 'epsilon_m': 0.008735804647362988, 'gain': 9731523.19291744, 'eta': 2.0, 'gamma': 185.66355334451112}
 Loading STL...
 STL loaded in 0.00 seconds. Success!
@@ -34,9 +30,8 @@ Total Nodes     : 2375
 Neighborhood radius = 0.008735804647362988
 Gaussian sigma = 0.002161120269028605
 
- Graph assembly time: 0.34 s 
+ Graph assembly time: 0.31 s 
 Adjacency matrix complete.
-
 Preflight: {'density': 0.013, 'characteristic_spacing_mm': 4.252903702829902, 'epsilon_m': 0.008505807405659803, 'gain': 10264919.77549257, 'eta': 2.0, 'gamma': 185.66355334451114}
 Loading STL...
 STL loaded in 0.00 seconds. Success!
@@ -46,9 +41,8 @@ Total Nodes     : 2571
 Neighborhood radius = 0.008505807405659803
 Gaussian sigma = 0.002088383190110305
 
- Graph assembly time: 0.37 s 
+ Graph assembly time: 0.32 s 
 Adjacency matrix complete.
-
 Preflight: {'density': 0.014, 'characteristic_spacing_mm': 4.149132666831217, 'epsilon_m': 0.008298265333662434, 'gain': 10784797.9991034, 'eta': 2.0, 'gamma': 185.66355334451112}
 Loading STL...
 STL loaded in 0.00 seconds. Success!
@@ -58,9 +52,8 @@ Total Nodes     : 2768
 Neighborhood radius = 0.008298265333662434
 Gaussian sigma = 0.002019829093801278
 
- Graph assembly time: 0.67 s 
+ Graph assembly time: 0.42 s 
 Adjacency matrix complete.
-
 Preflight: {'density': 0.015, 'characteristic_spacing_mm': 4.054801330382267, 'epsilon_m': 0.008109602660764534, 'gain': 11292432.346572343, 'eta': 2.0, 'gamma': 185.6635533445112}
 Loading STL...
 STL loaded in 0.00 seconds. Success!
@@ -70,7 +63,7 @@ Total Nodes     : 2980
 Neighborhood radius = 0.008109602660764534
 Gaussian sigma = 0.001974558110508693
 
- Graph assembly time: 0.63 s 
+ Graph assembly time: 0.35 s 
 Adjacency matrix complete.
 Experimental dwell duration: 87.346 s
 Loading STL...
@@ -113,7 +106,7 @@ Surface fraction : 0.00%
 Neighborhood radius = 0.009283177667225556
 Gaussian sigma = 0.002340599789411367
 
- Graph assembly time: 0.33 s 
+ Graph assembly time: 0.24 s 
 Adjacency matrix complete.
 
 Degree matrix verification: 
@@ -123,7 +116,7 @@ Computing eigenvectors...
 This could take a while.
 
 Check eigensystem assembly time: 
-Eigen solve: 2.48 s
+Eigen solve: 6.82 s
 
 Eigen decomposition complete.
 
@@ -176,7 +169,7 @@ initial | TC_3 | T=22.00 °
 ----------------------------
 Beginning deposition
 
-Simulation start: 2026-12-14 15:23:43
+Simulation start: 2026-12-14 17:08:33
 ----------------------------
 
 ------ PROCESS DISCRETIZATION ------
@@ -937,11 +930,11 @@ dwell | TC_3 | T=60.91 °
 -------------------
 Simulation complete!
 
-Simulation end: 2026-12-14 15:23:59
+Simulation end: 2026-12-14 17:08:47
 
 Simulated process time: 99.35 s 
 
-Computer calculation time: 15.10 s 
+Computer calculation time: 14.58 s 
 
 Simulation diagnostics exported.
 Thermal stage rows: 148050
@@ -989,7 +982,7 @@ Surface fraction : 0.00%
 Neighborhood radius = 0.008992886260452183
 Gaussian sigma = 0.002247038966169248
 
- Graph assembly time: 0.27 s 
+ Graph assembly time: 0.25 s 
 Adjacency matrix complete.
 
 Degree matrix verification: 
@@ -999,7 +992,7 @@ Computing eigenvectors...
 This could take a while.
 
 Check eigensystem assembly time: 
-Eigen solve: 2.89 s
+Eigen solve: 5.92 s
 
 Eigen decomposition complete.
 
@@ -1052,7 +1045,7 @@ initial | TC_3 | T=22.00 °
 ----------------------------
 Beginning deposition
 
-Simulation start: 2026-12-14 15:24:05
+Simulation start: 2026-12-14 17:08:57
 ----------------------------
 
 ------ PROCESS DISCRETIZATION ------
@@ -1811,11 +1804,11 @@ dwell | TC_3 | T=54.22 °
 -------------------
 Simulation complete!
 
-Simulation end: 2026-12-14 15:24:25
+Simulation end: 2026-12-14 17:09:18
 
 Simulated process time: 99.35 s 
 
-Computer calculation time: 19.89 s 
+Computer calculation time: 21.07 s 
 
 Simulation diagnostics exported.
 Thermal stage rows: 162825
@@ -1863,7 +1856,7 @@ Surface fraction : 0.00%
 Neighborhood radius = 0.008735804647362988
 Gaussian sigma = 0.002161120269028605
 
- Graph assembly time: 0.31 s 
+ Graph assembly time: 0.26 s 
 Adjacency matrix complete.
 
 Degree matrix verification: 
@@ -1873,7 +1866,7 @@ Computing eigenvectors...
 This could take a while.
 
 Check eigensystem assembly time: 
-Eigen solve: 1.84 s
+Eigen solve: 3.35 s
 
 Eigen decomposition complete.
 
@@ -1926,7 +1919,7 @@ initial | TC_3 | T=22.00 °
 ----------------------------
 Beginning deposition
 
-Simulation start: 2026-12-14 15:24:31
+Simulation start: 2026-12-14 17:09:28
 ----------------------------
 
 ------ PROCESS DISCRETIZATION ------
@@ -2684,11 +2677,11 @@ dwell | TC_3 | T=53.91 °
 -------------------
 Simulation complete!
 
-Simulation end: 2026-12-14 15:24:58
+Simulation end: 2026-12-14 17:09:55
 
 Simulated process time: 99.35 s 
 
-Computer calculation time: 27.68 s 
+Computer calculation time: 26.20 s 
 
 Simulation diagnostics exported.
 Thermal stage rows: 177600
@@ -2736,7 +2729,7 @@ Surface fraction : 0.00%
 Neighborhood radius = 0.008505807405659803
 Gaussian sigma = 0.002088383190110305
 
- Graph assembly time: 0.33 s 
+ Graph assembly time: 0.28 s 
 Adjacency matrix complete.
 
 Degree matrix verification: 
@@ -2746,7 +2739,7 @@ Computing eigenvectors...
 This could take a while.
 
 Check eigensystem assembly time: 
-Eigen solve: 2.01 s
+Eigen solve: 2.20 s
 
 Eigen decomposition complete.
 
@@ -2799,7 +2792,7 @@ initial | TC_3 | T=22.00 °
 ----------------------------
 Beginning deposition
 
-Simulation start: 2026-12-14 15:25:05
+Simulation start: 2026-12-14 17:10:04
 ----------------------------
 
 ------ PROCESS DISCRETIZATION ------
@@ -3557,11 +3550,11 @@ dwell | TC_3 | T=53.27 °
 -------------------
 Simulation complete!
 
-Simulation end: 2026-12-14 15:25:38
+Simulation end: 2026-12-14 17:10:38
 
 Simulated process time: 99.35 s 
 
-Computer calculation time: 32.76 s 
+Computer calculation time: 34.62 s 
 
 Simulation diagnostics exported.
 Thermal stage rows: 192300
@@ -3619,7 +3612,7 @@ Computing eigenvectors...
 This could take a while.
 
 Check eigensystem assembly time: 
-Eigen solve: 3.12 s
+Eigen solve: 5.45 s
 
 Eigen decomposition complete.
 
@@ -3672,7 +3665,7 @@ initial | TC_3 | T=22.00 °
 ----------------------------
 Beginning deposition
 
-Simulation start: 2026-12-14 15:25:45
+Simulation start: 2026-12-14 17:10:51
 ----------------------------
 
 ------ PROCESS DISCRETIZATION ------
@@ -4429,11 +4422,11 @@ dwell | TC_3 | T=52.11 °
 -------------------
 Simulation complete!
 
-Simulation end: 2026-12-14 15:26:30
+Simulation end: 2026-12-14 17:11:35
 
 Simulated process time: 99.35 s 
 
-Computer calculation time: 44.41 s 
+Computer calculation time: 44.03 s 
 
 Simulation diagnostics exported.
 Thermal stage rows: 207075
@@ -4481,7 +4474,7 @@ Surface fraction : 0.00%
 Neighborhood radius = 0.008109602660764534
 Gaussian sigma = 0.001974558110508693
 
- Graph assembly time: 0.47 s 
+ Graph assembly time: 0.63 s 
 Adjacency matrix complete.
 
 Degree matrix verification: 
@@ -4491,7 +4484,7 @@ Computing eigenvectors...
 This could take a while.
 
 Check eigensystem assembly time: 
-Eigen solve: 7.11 s
+Eigen solve: 6.74 s
 
 Eigen decomposition complete.
 
@@ -4544,7 +4537,7 @@ initial | TC_3 | T=22.00 °
 ----------------------------
 Beginning deposition
 
-Simulation start: 2026-12-14 15:26:44
+Simulation start: 2026-12-14 17:11:52
 ----------------------------
 
 ------ PROCESS DISCRETIZATION ------
@@ -5302,15 +5295,15 @@ dwell | TC_3 | T=57.94 °
 -------------------
 Simulation complete!
 
-Simulation end: 2026-12-14 15:27:38
+Simulation end: 2026-12-14 17:12:44
 
 Simulated process time: 99.35 s 
 
-Computer calculation time: 54.14 s 
+Computer calculation time: 52.29 s 
 
 Simulation diagnostics exported.
 Thermal stage rows: 222450
 Thermal summary rows: 75
 Statistics rows: 119
 Validation rows: 1440
-Convergence not established. Calibration must not start.
+Calibration is separate. Recheck convergence after calibration.

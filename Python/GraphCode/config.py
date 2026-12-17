@@ -92,7 +92,7 @@ BLOCK = {
 
 GRAPH = {
     "seed": 42,
-    "epsilon": 6e-3,  # neighborhood radius ε, m
+    "epsilon": 5e-3,  # neighborhood radius ε, m
     "gain": 4E7,     # gain factor g, m^-2
     "node_density": 0.01 # node density, nodes/mm^3
 }

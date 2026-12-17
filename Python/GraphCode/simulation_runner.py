@@ -1,7 +1,7 @@
-"""Shared steel graph thermal simulation runner.
+"""Shared steel graph thermal simulation runner
 
-Place beside config.py, geometry.py, nodes.py, graph.py, deposition.py,
-thermocouples.py and material.py in Python/GraphCode.
+Place beside config.py, geometry.py, nodes.py, graph.py, deposition.py, 
+thermocouples.py and material.py in Python/GraphCode
 
 No aluminum fallback. Confirm class names and config.MATERIAL steel values.
 Each call constructs a fresh model to avoid stale deposition/node state.
@@ -54,8 +54,8 @@ def extract_probe_history(simulation):
 def run_simulation(node_density=None, epsilon=None, gain=None, seed=DEFAULT_SEED):
     """Return a dict with time, temperature, and graph diagnostics.
 
-    node_density: nodes/mm^3; epsilon: meters; gain: same units as config.GRAPH.
-    No optimization or experimental data access occurs here.
+    node_density: nodes/mm^3; epsilon: meters; gain: same units as config.GRAPH
+    No optimization or experimental data access occurs here
     """
     load_experimental_dwell()
     original_graph = dict(GRAPH)
@@ -75,8 +75,7 @@ def run_simulation(node_density=None, epsilon=None, gain=None, seed=DEFAULT_SEED
         GRAPH.update(settings)
         if seed is not None:
             np.random.seed(seed)
-        geometry = Geometry(BUILD["stl_file"], substrate_material= SubstrateMaterial(),
-                            wire_material= WireMaterial())
+        geometry = Geometry(BUILD["stl_file"], substrate_material= SubstrateMaterial(), wire_material= WireMaterial())
         geometry.build_blocks()
         generator = NodeGenerator(geometry)
         generator.generate()
@@ -120,8 +119,7 @@ def run_simulation(node_density=None, epsilon=None, gain=None, seed=DEFAULT_SEED
             "graph_seconds": graph_seconds,
             "total_seconds": time.perf_counter() - started,
             "time": times,
-            "temperature": temperatures,
-        }
+            "temperature": temperatures}
     finally:
         GRAPH.clear()
         GRAPH.update(original_graph)
@@ -142,5 +140,4 @@ if __name__ == "__main__":
     for i, name in enumerate(PROBE_NAMES):
         print(
             f"{name}: Peak temperature = "
-            f"{np.nanmax(results['temperature'][:, i]):.2f} °C"
-        )
+            f"{np.nanmax(results['temperature'][:, i]):.2f} °C")
