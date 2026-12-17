@@ -18,7 +18,7 @@ import simulation_runner as runner
 
 PROBE_NAMES = runner.PROBE_NAMES
 # Study settings (density in nodes/mm³, epsilon in meters).
-NODE_DENSITIES = [.01, .025, .05, .075, .10, .125, .15, .175, .20] 
+NODE_DENSITIES = [.01, .025, .05, .075, .10, .125, .15, .175] 
 #[.01, .011, .012, .013, .014, .015]
 
 MAX_NODES = 40000
