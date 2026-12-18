@@ -24,7 +24,7 @@ PROBE_GROUPS = {
     "TC_2_and_3": ("TC_2", "TC_3")}
 
 # Study settings (density in nodes/mm³, epsilon in meters).
-NODE_DENSITIES = [.01, .025, .05, .075, .10, .125, .15, .175, .20] 
+NODE_DENSITIES = [.01, .025, .05, .075, .10, .125, .15, .175] 
 #[.01, .011, .012, .013, .014, .015]
 
 MAX_NODES = 40000
