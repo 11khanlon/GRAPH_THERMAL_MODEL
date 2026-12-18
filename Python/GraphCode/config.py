@@ -94,7 +94,7 @@ GRAPH = {
     "seed": 42,
     "epsilon": 5e-3,  # neighborhood radius ε, m
     "gain": 4E7,     # gain factor g, m^-2
-    "node_density": 0.01 # node density, nodes/mm^3
+    "node_density": 0.175 # node density, nodes/mm^3
 }
 
 

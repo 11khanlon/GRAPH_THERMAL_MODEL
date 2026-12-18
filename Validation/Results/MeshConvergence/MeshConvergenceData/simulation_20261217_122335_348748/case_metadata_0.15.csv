@@ -1,0 +1,2 @@
+density,characteristic_spacing_mm,epsilon_m,gain,eta,gamma,n_nodes,matrix_GiB,mean_nn_mm,max_nn_mm,p95_nn_mm,n_components_full_graph,isolated_nodes,largest_component_fraction,mean_neighbors,min_neighbors,feasible,status,preflight_seconds,graph_seconds,total_seconds
+0.15,1.8820720577620569,0.003764144115524114,52414827.88417793,2.0,185.66355334451114,29737,6.588467724621296,1.0647387442728478,3.358253287084139,1.7480365823610675,1,0,1.0,28.97313111611797,4,True,feasible,5.07493030000478,747.8864692999923,14096.0982526

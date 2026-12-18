@@ -1,0 +1,5 @@
+rule,candidate_density,formal_recommendation
+absolute,,False
+relative,,False
+absolute_and_finest,,False
+absolute_and_stable,,False

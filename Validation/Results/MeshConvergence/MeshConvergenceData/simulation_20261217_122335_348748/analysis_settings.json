@@ -1,0 +1,50 @@
+{
+  "TC_ACCURACY_F": 4.0,
+  "TC_ACCURACY_C": 2.2222222222222223,
+  "TOLERANCE_FACTOR": 1.0,
+  "RMSE_TOLERANCE_C": 2.2222222222222223,
+  "PEAK_DIFFERENCE_TOLERANCE_C": 2.2222222222222223,
+  "RELATIVE_RMSE_TOLERANCE_PCT": 5.0,
+  "MIN_REFERENCE_EXCURSION_C": 1.0,
+  "RMSE_CHANGE_TOLERANCE_C": 0.25,
+  "RMSE_CHANGE_TOLERANCE_PCT": 5.0,
+  "COMPARISON_DT_S": 0.25,
+  "MIN_COMMON_SAMPLES": 6,
+  "REQUIRED_CONSECUTIVE_PASSES": 2,
+  "TOLERANCE_FACTORS": [
+    0.5,
+    0.75,
+    1.0,
+    1.25,
+    1.5,
+    2.0
+  ],
+  "SELECTION_RULE": "absolute",
+  "FIGURE_FOLDER_NAME": "Figures",
+  "FIGURE_DPI": 300,
+  "SHOW_FIGURES": false,
+  "source_run": "C:\\Users\\khanlon6\\GRAPH_THERMAL_MODEL\\Validation\\Results\\MeshConvergence\\MeshConvergenceData\\simulation_20261217_122335_348748",
+  "planned_densities": [
+    0.01,
+    0.025,
+    0.05,
+    0.075,
+    0.1,
+    0.125,
+    0.15,
+    0.175
+  ],
+  "complete": true,
+  "probe_groups": {
+    "All_Thermocouples": [
+      "TC_0",
+      "TC_1",
+      "TC_2",
+      "TC_3"
+    ],
+    "TC_2_and_3": [
+      "TC_2",
+      "TC_3"
+    ]
+  }
+}
